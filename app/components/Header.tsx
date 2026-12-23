@@ -29,7 +29,7 @@ export default function Header() {
                 }}
             >
                 <div className="bg-white/95 backdrop-blur-sm shadow-md border-b border-gray-200">
-                    <div className="px-6 py-4 flex items-center justify-between max-w-7xl mx-auto">
+                    <div className="px-6 max-[379px]:px-4 py-4 flex items-center justify-between max-w-7xl mx-auto">
                         {/* Section 1: Logo à gauche */}
                         <div className="flex items-center">
                             <Link href="/" className="flex items-center space-x-3 text-black text-xl md:text-2xl font-semibold hover:text-gray-600 transition-colors relative">
@@ -49,8 +49,10 @@ export default function Header() {
                                         className="absolute -top-4 -right-4 rotate-12 drop-shadow-sm pointer-events-none"
                                     /> */}
                                 </div>
-                                <span className="hidden sm:block">Garage Maison-Blanche</span>
-                                <span className="sm:hidden">Garage Maison-Blanche</span>
+                                <span className="flex flex-col">
+                                    <span className="max-[379px]:text-base">Garage Maison-Blanche</span>
+                                    <OpenStatus />
+                                </span>
                             </Link>
                         </div>
 
@@ -69,10 +71,6 @@ export default function Header() {
 
                         {/* Section 3: CTA à droite */}
                         <div className="flex items-center space-x-4">
-                            <div className="hidden sm:block">
-                                <OpenStatus />
-                            </div>
-
                             {/* <Button
                                 href="/contact"
                                 size="sm"
@@ -134,10 +132,6 @@ export default function Header() {
                                         {link.label}
                                     </Link>
                                 ))}
-                                {/* OpenStatus in mobile menu since it's hidden in header for mobile */}
-                                <div className="pt-2 border-t border-gray-100">
-                                    <OpenStatus />
-                                </div>
                             </div>
                         </motion.div>
                     )}

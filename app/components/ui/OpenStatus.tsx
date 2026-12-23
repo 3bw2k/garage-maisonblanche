@@ -1,46 +1,23 @@
 'use client'
-import { useState, useEffect } from 'react';
-import { isGarageOpen } from '@/lib/hoursData';
+import { useSyncExternalStore } from 'react';
+import { garageStatus } from '@/lib/hoursData';
+
+/* Garage ouvert (point vert) ou prochaine ouverture. Même présentation que sur le site de la station. */
+
+const everyHalfMinute = (refresh: () => void) => {
+  const timer = setInterval(refresh, 30_000);
+  return () => clearInterval(timer);
+};
 
 export default function OpenStatus() {
-  const [status, setStatus] = useState<{ isOpen: boolean; status: string; nextOpening?: string }>({
-    isOpen: false,
-    status: 'Chargement...'
-  });
-
-  useEffect(() => {
-    // Fonction pour mettre à jour le statut
-    const updateStatus = () => {
-      const currentStatus = isGarageOpen();
-      setStatus(currentStatus);
-    };
-
-    // Mettre à jour immédiatement
-    updateStatus();
-
-    // Mettre à jour toutes les minutes
-    const interval = setInterval(updateStatus, 60000);
-
-    return () => clearInterval(interval);
-  }, []);
+  // Rien à la préparation de la page : l'heure est celle de la visite. La ligne est réservée pour ne rien décaler.
+  const label = useSyncExternalStore(everyHalfMinute, () => garageStatus().label, () => '');
+  const open = label.startsWith('Ouvert');
 
   return (
-    <div className="flex items-center space-x-2">
-      <div 
-        className={`w-2 h-2 rounded-full ${
-          status.isOpen 
-            ? 'bg-green-500 animate-pulse' 
-            : 'bg-red-500'
-        }`}
-      ></div>
-      <div className="flex flex-col">
-        <span className="text-sm text-gray-600">{status.status}</span>
-        {!status.isOpen && status.nextOpening && (
-          <span className="text-xs text-gray-500">
-            Ouvre {status.nextOpening}
-          </span>
-        )}
-      </div>
-    </div>
+    <span className="flex h-4 items-center gap-1.5 whitespace-nowrap text-xs font-normal text-gray-600">
+      {open && <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-green-500 animate-pulse" />}
+      {label}
+    </span>
   );
 }
