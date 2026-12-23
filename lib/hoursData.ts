@@ -1,3 +1,5 @@
+import { addDays, genevaNow, isClosureDay, shortDate, weekDay } from './closures';
+
 export interface TimeSlot {
   start: string;
   end: string;
@@ -62,76 +64,36 @@ export const businessHours: DayHours[] = [
   }
 ];
 
-// Fonction pour vérifier si le garage est ouvert maintenant
+// Fonction pour vérifier si le garage est ouvert maintenant (heure de Genève, fermetures comprises)
 export function isGarageOpen(): { isOpen: boolean; status: string; nextOpening?: string } {
-  const now = new Date();
-  const currentDay = now.getDay(); // 0 = Dimanche, 1 = Lundi, etc.
-  const currentTime = now.getHours() * 60 + now.getMinutes(); // Minutes depuis minuit
-  
-  // Convertir le jour JS (0-6) vers notre index (Lundi=0, Dimanche=6)
-  const dayIndex = currentDay === 0 ? 6 : currentDay - 1;
-  const todayHours = businessHours[dayIndex];
-  
-  // Si fermé aujourd'hui
-  if (todayHours.isClosed) {
-    // Chercher le prochain jour d'ouverture
-    for (let i = 1; i <= 7; i++) {
-      const nextDayIndex = (dayIndex + i) % 7;
-      const nextDay = businessHours[nextDayIndex];
-      if (!nextDay.isClosed && nextDay.slots.length > 0) {
-        const dayName = nextDay.day;
-        const firstSlot = nextDay.slots[0];
-        return {
-          isOpen: false,
-          status: 'Fermé',
-          nextOpening: `${dayName} ${firstSlot.start}`
-        };
-      }
-    }
-    return { isOpen: false, status: 'Fermé' };
+  const { date: today, minutes } = genevaNow();
+  const toMinutes = (time: string) => {
+    const [h, m] = time.split(':').map(Number);
+    return h * 60 + m;
+  };
+  // businessHours commence le lundi
+  const hoursOf = (date: string) => businessHours[(weekDay(date) + 6) % 7];
+  const slotsOf = (date: string) => (isClosureDay(date) ? [] : hoursOf(date).slots);
+
+  const todaySlots = slotsOf(today);
+  if (todaySlots.some((s) => minutes >= toMinutes(s.start) && minutes <= toMinutes(s.end))) {
+    return { isOpen: true, status: 'Ouvert' };
   }
-  
-  // Vérifier chaque créneau d'aujourd'hui
-  for (const slot of todayHours.slots) {
-    const [startHour, startMin] = slot.start.split(':').map(Number);
-    const [endHour, endMin] = slot.end.split(':').map(Number);
-    const startTime = startHour * 60 + startMin;
-    const endTime = endHour * 60 + endMin;
-    
-    if (currentTime >= startTime && currentTime <= endTime) {
-      return { isOpen: true, status: 'Ouvert' };
+
+  const later = todaySlots.find((s) => minutes < toMinutes(s.start));
+  if (later) {
+    return { isOpen: false, status: 'Fermé', nextOpening: `Aujourd'hui ${later.start}` };
+  }
+
+  for (let i = 1; i <= 60; i++) {
+    const date = addDays(today, i);
+    const [first] = slotsOf(date);
+    if (first) {
+      const dayName = i === 1 ? 'Demain' : i < 7 ? hoursOf(date).day : `le ${shortDate(date)}`;
+      return { isOpen: false, status: 'Fermé', nextOpening: `${dayName} ${first.start}` };
     }
   }
-  
-  // Pas dans un créneau, chercher le prochain
-  for (const slot of todayHours.slots) {
-    const [startHour, startMin] = slot.start.split(':').map(Number);
-    const startTime = startHour * 60 + startMin;
-    
-    if (currentTime < startTime) {
-      return {
-        isOpen: false,
-        status: 'Fermé',
-        nextOpening: `Aujourd'hui ${slot.start}`
-      };
-    }
-  }
-  
-  // Plus de créneaux aujourd'hui, chercher demain
-  for (let i = 1; i <= 7; i++) {
-    const nextDayIndex = (dayIndex + i) % 7;
-    const nextDay = businessHours[nextDayIndex];
-    if (!nextDay.isClosed && nextDay.slots.length > 0) {
-      const dayName = i === 1 ? 'Demain' : nextDay.day;
-      const firstSlot = nextDay.slots[0];
-      return {
-        isOpen: false,
-        status: 'Fermé',
-        nextOpening: `${dayName} ${firstSlot.start}`
-      };
-    }
-  }
-  
+
   return { isOpen: false, status: 'Fermé' };
 }
 

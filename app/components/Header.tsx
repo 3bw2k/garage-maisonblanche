@@ -7,6 +7,7 @@ import Image from "next/image";
 import SantaHat from '@/public/santaHat.png'
 import ModernButton from "@/app/components/ui/ModernButton";
 import OpenStatus from "@/app/components/ui/OpenStatus";
+import SeasonalBanner from "@/app/components/SeasonalBanner";
 
 export default function Header() {
     const [isOpen, setIsOpen] = useState(false);
@@ -141,7 +142,10 @@ export default function Header() {
                         </motion.div>
                     )}
                 </AnimatePresence>
+
+                <SeasonalBanner />
             </motion.nav>
+            <SeasonalBanner spacer />
         </>
     );
 }
