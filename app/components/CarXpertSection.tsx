@@ -22,7 +22,7 @@ export default function CarXpertSection() {
                         </div>
                     </h2>
                     <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-                        Rejoignez un réseau d&apos;excellence avec plus de 1&apos;200 ateliers certifiés en Suisse,
+                        Rejoignez un réseau d&apos;excellence avec plus de 350 ateliers en Suisse,
                         garantissant qualité et expertise pour votre véhicule.
                     </p>
                 </div>
@@ -61,7 +61,7 @@ export default function CarXpertSection() {
                         </div>
                         <h3 className="text-xl font-bold text-gray-900 mb-4">Réseau national</h3>
                         <p className="text-gray-600 leading-relaxed">
-                            Accès à plus de 1&apos;200 ateliers certifiés dans toute la Suisse pour votre tranquillité.
+                            Accès à plus de 350 ateliers dans toute la Suisse pour votre tranquillité.
                         </p>
                     </div>
                 </div> */}
@@ -74,8 +74,8 @@ export default function CarXpertSection() {
 
                         <div className="grid grid-cols-2 gap-6">
                             <div className="text-center">
-                                <div className="text-3xl font-bold text-[#303F9F] mb-2">1&apos;200+</div>
-                                <div className="text-sm text-gray-600">Ateliers certifiés</div>
+                                <div className="text-3xl font-bold text-[#303F9F] mb-2">350+</div>
+                                <div className="text-sm text-gray-600">Ateliers en Suisse</div>
                             </div>
                             <div className="text-center">
                                 <div className="text-3xl font-bold text-green-500 mb-2">98%</div>
