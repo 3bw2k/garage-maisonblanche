@@ -76,22 +76,21 @@ export function garageStatus(now: Date = new Date()): { isOpen: boolean; label: 
   };
   // businessHours commence le lundi
   const hoursOf = (date: string) => businessHours[(weekDay(date) + 6) % 7];
-  // La pause de midi n'est pas annoncée : la journée va de la première ouverture à la dernière fermeture.
-  const dayOf = (date: string) => {
-    const slots = isClosureDay(date) ? [] : hoursOf(date).slots;
-    return slots.length ? { start: slots[0].start, end: slots[slots.length - 1].end } : null;
-  };
+  const slotsOf = (date: string) => (isClosureDay(date) ? [] : hoursOf(date).slots);
 
-  const day = dayOf(today);
-  if (day && minutes < toMinutes(day.start)) return { isOpen: false, label: `Le garage ouvre à ${hourLabel(day.start)}` };
-  if (day && minutes < toMinutes(day.end)) return { isOpen: true, label: `Ouvert jusqu’à ${hourLabel(day.end)}` };
+  const todaySlots = slotsOf(today);
+  const current = todaySlots.find((s) => minutes >= toMinutes(s.start) && minutes < toMinutes(s.end));
+  if (current) return { isOpen: true, label: `Ouvert jusqu’à ${hourLabel(current.end)}` };
+
+  const later = todaySlots.find((s) => minutes < toMinutes(s.start));
+  if (later) return { isOpen: false, label: `Le garage ${later === todaySlots[0] ? 'ouvre' : 'rouvre'} à ${hourLabel(later.start)}` };
 
   for (let i = 1; i <= 60; i++) {
     const date = addDays(today, i);
-    const next = dayOf(date);
-    if (next) {
-      const when = i === 1 ? 'demain' : i < 7 ? hoursOf(date).day : `le ${shortDate(date)}`;
-      return { isOpen: false, label: `Le garage ouvre ${when} à ${hourLabel(next.start)}` };
+    const [first] = slotsOf(date);
+    if (first) {
+      const day = i === 1 ? 'demain' : i < 7 ? hoursOf(date).day : `le ${shortDate(date)}`;
+      return { isOpen: false, label: `Le garage ouvre ${day} à ${hourLabel(first.start)}` };
     }
   }
 
