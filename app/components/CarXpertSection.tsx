@@ -78,18 +78,23 @@ export default function CarXpertSection() {
                                 <div className="text-sm text-gray-600">Ateliers en Suisse</div>
                             </div>
                             <div className="text-center">
-                                <div className="text-3xl font-bold text-green-500 mb-2">98%</div>
-                                <div className="text-sm text-gray-600">Satisfaction client</div>
-                            </div>
-                            <div className="text-center">
-                                <div className="text-3xl font-bold text-[#303F9F] mb-2">25+</div>
-                                <div className="text-sm text-gray-600">Années d&apos;expérience</div>
-                            </div>
-                            <div className="text-center">
-                                <div className="text-3xl font-bold text-green-500 mb-2">24h</div>
-                                <div className="text-sm text-gray-600">Support technique</div>
+                                <div className="text-3xl font-bold text-green-500 mb-2">24 mois</div>
+                                <div className="text-sm text-gray-600">De garantie sur les travaux</div>
                             </div>
                         </div>
+
+                        <ul className="mt-8 space-y-3">
+                            {['Garantie constructeur préservée', 'Pièces de qualité d’origine', 'Entretien et réparation toutes marques'].map((point) => (
+                                <li key={point} className="flex items-center gap-3 text-gray-700">
+                                    <span className="w-5 h-5 shrink-0 bg-green-500 rounded-full flex items-center justify-center">
+                                        <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                                        </svg>
+                                    </span>
+                                    {point}
+                                </li>
+                            ))}
+                        </ul>
 
                         <div className="mt-8 pt-6 border-t border-gray-100">
                             <div className="flex flex-col sm:flex-row gap-4">
