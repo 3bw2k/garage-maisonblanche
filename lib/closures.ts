@@ -46,7 +46,11 @@ export function reopeningDate({ to }: Closure): string {
     return date;
 }
 
-/** « 24 déc. », « lun. 4 janv. » */
-export const shortDate = (date: string, withDay = false) =>
-    new Intl.DateTimeFormat('fr-CH', { timeZone: 'UTC', day: 'numeric', month: 'short', ...(withDay && { weekday: 'short' }) })
-        .format(new Date(`${date}T12:00:00Z`));
+const format = (date: string, options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat('fr-CH', { timeZone: 'UTC', ...options }).format(new Date(`${date}T12:00:00Z`));
+
+/** « 24 déc. » */
+export const shortDate = (date: string) => format(date, { day: 'numeric', month: 'short' });
+
+/** « lundi 4 janvier » */
+export const longDate = (date: string) => format(date, { weekday: 'long', day: 'numeric', month: 'long' });

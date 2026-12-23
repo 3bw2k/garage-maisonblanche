@@ -2,27 +2,14 @@
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Closure, reopeningDate, shortDate, upcomingClosure } from '@/lib/closures';
+import { Closure, longDate, reopeningDate, shortDate, upcomingClosure } from '@/lib/closures';
 
-/** Même disposition que la bande des fêtes de la station, aux couleurs du garage. */
+/** Deux lignes sur mobile, une seule sur grand écran. */
 function ClosureStrip({ closure }: { closure: Closure }) {
-    const columns = [
-        { label: 'Fermé', value: `${shortDate(closure.from)} au ${shortDate(closure.to)}` },
-        { label: 'Reprise', value: shortDate(reopeningDate(closure), true) },
-    ];
     return (
-        <div className="max-w-7xl mx-auto px-3 py-2 lg:py-2.5 flex flex-col lg:flex-row items-center justify-center gap-1 lg:gap-8">
-            <p className="font-semibold text-white text-xs lg:text-sm">
-                Fermeture du garage
-            </p>
-            <ul className="flex justify-center divide-x divide-white/25">
-                {columns.map((column) => (
-                    <li key={column.label} className="flex flex-col lg:flex-row items-center lg:gap-2 px-3 min-[360px]:px-4 lg:px-6 whitespace-nowrap">
-                        <span className="text-xs lg:text-sm text-blue-100">{column.label}</span>
-                        <span className="text-sm font-bold text-white">{column.value}</span>
-                    </li>
-                ))}
-            </ul>
+        <div className="max-w-7xl mx-auto px-3 py-2 lg:py-2.5 flex flex-col lg:flex-row items-center justify-center lg:gap-3 text-center">
+            <p className="text-sm font-bold">Fermé du {shortDate(closure.from)} au {shortDate(closure.to)}</p>
+            <p className="text-xs lg:text-sm text-blue-100">Reprise {longDate(reopeningDate(closure))}</p>
         </div>
     );
 }
