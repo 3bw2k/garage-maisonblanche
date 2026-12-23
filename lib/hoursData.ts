@@ -80,7 +80,8 @@ export function garageStatus(now: Date = new Date()): { isOpen: boolean; label: 
 
   const todaySlots = slotsOf(today);
   const current = todaySlots.find((s) => minutes >= toMinutes(s.start) && minutes < toMinutes(s.end));
-  if (current) return { isOpen: true, label: `Ouvert jusqu’à ${hourLabel(current.end)}` };
+  // Le matin, « Ouvert » seul : « jusqu’à 12h » laisserait croire que le garage est fermé l'après-midi.
+  if (current) return { isOpen: true, label: current === todaySlots[todaySlots.length - 1] ? `Ouvert jusqu’à ${hourLabel(current.end)}` : 'Ouvert' };
 
   const later = todaySlots.find((s) => minutes < toMinutes(s.start));
   if (later) return { isOpen: false, label: `Le garage ${later === todaySlots[0] ? 'ouvre' : 'rouvre'} à ${hourLabel(later.start)}` };
