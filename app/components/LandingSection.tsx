@@ -70,7 +70,7 @@ export default function LandingSection() {
             </div>
 
             {/* En bas à droite : la carte de la station-service */}
-            <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pb-6 md:pb-12 flex justify-end">
+            <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pb-6 md:pb-24 flex justify-end">
                 {/* Feature Card (Glassmorphism) */}
                 <motion.div
                     className="z-20 hidden md:block hover:scale-105 transition-all duration-300 shrink-0"

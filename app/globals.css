@@ -1,1 +1,7 @@
 @import "tailwindcss";
+/* Sur ordinateur, tout est un peu plus petit et plus fin */
+@media (min-width: 768px) {
+  html {
+    font-size: 87.5%;
+  }
+}
