@@ -2,7 +2,6 @@
 
 import { carsData } from '@/lib/data';
 import CarCard from '@/app/components/ui/CarCard';
-import Badge from '@/app/components/ui/Badge';
 import ModernButton from '@/app/components/ui/ModernButton';
 
 export default function VehiculesContent() {
@@ -13,9 +12,6 @@ export default function VehiculesContent() {
                     {/* Header Section */}
                     <div className="py-16 pt-32">
                         <div className="max-w-7xl mx-auto px-6 text-center">
-                            <Badge className="mb-6">
-                                Véhicules d&apos;Occasion
-                            </Badge>
                             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Véhicules d&apos;occasion à Chancy</h1>
                             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
                                 Découvrez notre sélection de véhicules d&apos;occasion de qualité,

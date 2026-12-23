@@ -53,7 +53,7 @@ export default function CarDetailContent({ car }: { car: Car }) {
 
                     {/* Car Details Section */}
                     <div>
-                        <div className="bg-white rounded-xl shadow-lg p-8">
+                        <div className="bg-white rounded-xl shadow-lg p-5 sm:p-8">
                             <h1 className="text-3xl font-bold text-gray-900 mb-2">
                                 {car.brand} {car.model} ({car.year})
                             </h1>
@@ -63,8 +63,8 @@ export default function CarDetailContent({ car }: { car: Car }) {
                             </div>
 
                             {/* Key Information */}
-                            <div className="grid grid-cols-3 gap-4 mb-6">
-                                <div className="text-center p-4 bg-gray-50 rounded-lg">
+                            <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-6">
+                                <div className="text-center px-1 py-3 sm:p-4 bg-gray-50 rounded-lg">
                                     <div className="w-8 h-8 rounded-full flex items-center justify-center mx-auto mb-2">
                                         <svg className="w-6 h-6 text-gray-500" fill="currentColor" viewBox="0 0 488.6 488.6">
                                             <path d="M188.5,270.3c-24.4,28.1-23.2,71.7,2.6,98.6c14.4,15.1,33.7,22.6,52.9,22.6c18.8,0,37.5-7.2,51.8-21.5
@@ -76,27 +76,27 @@ export default function CarDetailContent({ car }: { car: Car }) {
                                             c-23.1-9.2-47.6-13.9-72.7-13.9c-108,0-195.9,87.9-195.9,195.9c0,13.4-10.8,24.2-24.2,24.2C10.8,365.6,0,354.8,0,341.4z"/>
                                         </svg>
                                     </div>
-                                    <div className="text-sm text-gray-600">Kilométrage</div>
+                                    <div className="text-xs sm:text-sm text-gray-600">Kilométrage</div>
                                     <div className="text-sm font-medium text-gray-900">{car.mileage.toLocaleString('fr-CH').replace(/\s/g, "'")} km</div>
                                 </div>
 
-                                <div className="text-center p-4 bg-gray-50 rounded-lg">
+                                <div className="text-center px-1 py-3 sm:p-4 bg-gray-50 rounded-lg">
                                     <div className="w-8 h-8 rounded-full flex items-center justify-center mx-auto mb-2">
                                         <svg className="w-5 h-5 text-gray-600" fill="currentColor" viewBox="0 0 24 24">
                                             <path d="M19.77 7.23l.01-.01-3.72-3.72L15 4.56l2.11 2.11c-.94.36-1.61 1.26-1.61 2.33 0 1.38 1.12 2.5 2.5 2.5.36 0 .69-.08 1-.21v7.21c0 .55-.45 1-1 1s-1-.45-1-1V14c0-1.1-.9-2-2-2h-1V5c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v16h10v-7.5h1.5v5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V9c0-.69-.28-1.32-.73-1.77z" />
                                         </svg>
                                     </div>
-                                    <div className="text-sm text-gray-600">Carburant</div>
+                                    <div className="text-xs sm:text-sm text-gray-600">Carburant</div>
                                     <div className="font-semibold text-gray-900">{car.fuelType}</div>
                                 </div>
 
-                                <div className="text-center p-4 bg-gray-50 rounded-lg">
+                                <div className="text-center px-1 py-3 sm:p-4 bg-gray-50 rounded-lg">
                                     <div className="w-8 h-8 rounded-full flex items-center justify-center mx-auto mb-2">
                                         <svg className="w-5 h-5 text-gray-600" fill="currentColor" viewBox="0 0 122.88 122.88">
                                             <path d="M61.44,0A61.46,61.46,0,1,1,18,18,61.23,61.23,0,0,1,61.44,0Zm4.07,82.09a6.67,6.67,0,1,1-8.14,0V68.62H42.31V82.09a6.67,6.67,0,1,1-8.14,0V46.17a6.67,6.67,0,1,1,8.14,0V60.48H57.37V46.17a6.67,6.67,0,1,1,8.14,0V60.48H80.57V46.17a6.67,6.67,0,1,1,8.14,0V64a4.41,4.41,0,0,1,0,.52,4.07,4.07,0,0,1-4.07,4.07H65.51V82.09Zm33-57.76a52.46,52.46,0,1,0,15.38,37.11A52.29,52.29,0,0,0,98.55,24.33Z" />
                                         </svg>
                                     </div>
-                                    <div className="text-sm text-gray-600">Transmission</div>
+                                    <div className="text-xs sm:text-sm text-gray-600">Transmission</div>
                                     <div className="font-semibold text-gray-900">{car.transmission}</div>
                                 </div>
                             </div>
@@ -109,7 +109,7 @@ export default function CarDetailContent({ car }: { car: Car }) {
 
                             {/* Encart Partenaire Pneus-Online */}
                             {car.features?.includes('Pneus neufs') && (
-                                <div className="mb-6 p-5 bg-gray-50 rounded-lg flex items-center justify-between gap-4">
+                                <div className="mb-6 p-5 bg-gray-50 rounded-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                                     <div className="flex-1">
                                         <h4 className="text-sm font-bold text-[#303F9F] mb-1">
                                             Pneus Neufs & Entretien
@@ -137,12 +137,12 @@ export default function CarDetailContent({ car }: { car: Car }) {
                             {/* Contact Buttons */}
                             <div className="flex flex-col gap-4 mb-6">
                                 <ModernButton
-                                    href={`/contact?subject=Intérêt pour ${car.brand} ${car.model}`}
+                                    href={`mailto:atelier@garage-maisonblanche.ch?subject=${encodeURIComponent(`${car.brand} ${car.model} (${car.year})`)}`}
                                     size="md"
                                     className="w-full"
                                     showArrow={false}
                                 >
-                                    Nous contacter
+                                    Écrire au sujet de cette voiture
                                 </ModernButton>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                     <ModernButton
