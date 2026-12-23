@@ -76,7 +76,7 @@ export default function ServicesContent() {
                         </p>
                     </div>
 
-                    <div className="flex flex-wrap justify-center gap-6">
+                    <div className="flex flex-wrap justify-center gap-3 sm:gap-6">
                         {otherServices.map((service, index) => (
                             <motion.div
                                 key={index}
@@ -84,12 +84,12 @@ export default function ServicesContent() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.05 }}
-                                className="group w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(25%-18px)] bg-white rounded-2xl p-5 shadow-sm hover:shadow-xl border border-gray-100 transition-all duration-300 transform hover:-translate-y-1 flex items-center cursor-default"
+                                className="group w-[calc(50%-6px)] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(25%-18px)] bg-white rounded-2xl p-3 sm:p-5 shadow-sm hover:shadow-xl border border-gray-100 transition-all duration-300 transform hover:-translate-y-1 flex flex-col sm:flex-row items-center text-center sm:text-left cursor-default"
                             >
-                                <div className="w-12 h-12 rounded-xl flex items-center justify-center text-[#303F9F] transition-colors duration-300 mr-4 shrink-0">
+                                <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center text-[#303F9F] transition-colors duration-300 mb-1 sm:mb-0 sm:mr-4 shrink-0">
                                     <service.icon className="w-6 h-6" />
                                 </div>
-                                <span className="font-semibold text-gray-800 transition-colors">{service.title}</span>
+                                <span className="text-sm sm:text-base font-semibold text-gray-800 transition-colors">{service.title}</span>
                             </motion.div>
                         ))}
                     </div>
@@ -193,8 +193,8 @@ export default function ServicesContent() {
             {/* CTA Section avec design premium */}
             <div className="py-12 bg-gray-50 relative">
                 <div className="max-w-7xl mx-auto px-6 relative z-10">
-                    <div className="mt-20 text-center">
-                        <div className="bg-white rounded-3xl p-12 shadow-2xl border border-gray-100 max-w-4xl mx-auto">
+                    <div className="mt-4 sm:mt-20 text-center">
+                        <div className="bg-white rounded-3xl p-6 sm:p-12 shadow-2xl border border-gray-100 max-w-4xl mx-auto">
                             <div className="mb-8">
                                 <h3 className="text-3xl font-bold text-gray-900 mb-4">
                                     Prêt à confier votre véhicule ?
@@ -210,7 +210,7 @@ export default function ServicesContent() {
                                 </ModernButton>
                             </div>
 
-                            <div className="mt-8 flex items-center justify-center space-x-8 text-sm text-gray-500">
+                            <div className="mt-8 mx-auto w-fit sm:w-auto flex flex-col sm:flex-row items-start sm:items-center justify-center gap-2 sm:gap-8 text-sm text-gray-500">
                                 <div className="flex items-center space-x-2">
                                     <svg className="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
                                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
@@ -270,7 +270,7 @@ export default function ServicesContent() {
                             </div>
 
                             {/* Contenu côté droit */}
-                            <div className="p-8 lg:p-12 flex flex-col justify-center">
+                            <div className="p-6 sm:p-8 lg:p-12 flex flex-col justify-center">
                                 <div className="space-y-6">
                                     {/* Points forts avec icônes */}
                                     <div className="space-y-4">
