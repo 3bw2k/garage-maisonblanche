@@ -160,7 +160,7 @@ export default function ServicesContent() {
                             <div className="relative mb-6">
                                 <div className="relative w-full h-56 rounded-lg overflow-hidden bg-linear-to-br from-blue-100 to-blue-200">
                                     <div className="w-full h-full bg-linear-to-br from-gray-300 to-gray-400 flex items-center justify-center">
-                                        <span className="text-gray-600 text-sm">Photo Jean-François</span>
+                                        <span className="text-gray-600 text-4xl font-light tracking-widest">JH</span>
                                     </div>
                                     <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                                 </div>
@@ -176,7 +176,7 @@ export default function ServicesContent() {
                             <div className="relative mb-6">
                                 <div className="relative w-full h-56 rounded-lg overflow-hidden bg-linear-to-br from-blue-100 to-blue-200">
                                     <div className="w-full h-full bg-linear-to-br from-gray-300 to-gray-400 flex items-center justify-center">
-                                        <span className="text-gray-600 text-sm">Photo Miguel</span>
+                                        <span className="text-gray-600 text-4xl font-light tracking-widest">MT</span>
                                     </div>
                                     <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                                 </div>
