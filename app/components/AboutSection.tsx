@@ -20,21 +20,18 @@ export default function PresentationSection() {
                             />
                         </div>
                         {/* Floating info cards */}
-                        <div className="absolute -top-4 -left-4 bg-white rounded-xl shadow-lg p-4 max-w-xs">
-                            <h4 className="font-bold text-gray-900 text-sm mb-1">Équipement Professionnel</h4>
-                            <p className="text-xs text-gray-600">Outils de diagnostic dernière génération pour une précision optimale</p>
+                        <div className="absolute -top-4 -left-4 bg-[#303F9F] rounded-xl shadow-lg p-4 max-w-xs">
+                            <h4 className="font-bold text-white text-sm mb-1">Équipement Professionnel</h4>
+                            <p className="text-xs text-gray-100">Outils de diagnostic dernière génération pour une précision optimale</p>
                         </div>
-                        <div className="absolute -bottom-4 -right-4 bg-white rounded-xl shadow-lg p-4 max-w-xs">
-                            <h4 className="font-bold text-gray-900 text-sm mb-1">Expertise Toutes Marques</h4>
-                            <p className="text-xs text-gray-600">Plus de 25 ans d&apos;expérience dans la réparation automobile</p>
+                        <div className="absolute -bottom-4 -right-4 bg-[#303F9F] rounded-xl shadow-lg p-4 max-w-xs">
+                            <h4 className="font-bold text-white text-sm mb-1">Expertise Toutes Marques</h4>
+                            <p className="text-xs text-gray-100">Plus de 25 ans d&apos;expérience dans la réparation automobile</p>
                         </div>
                     </div>
 
                     {/* Content Section */}
                     <div>
-                        <div className="inline-block bg-gray-100 text-gray-600 px-4 py-2 rounded-full text-sm font-medium mb-4">
-                            À PROPOS
-                        </div>
                         <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
                             Expert en maintenance automobile depuis 1997
                         </h2>

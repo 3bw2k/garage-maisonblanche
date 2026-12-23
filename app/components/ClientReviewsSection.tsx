@@ -1,7 +1,6 @@
 'use client'
 import { useState } from 'react';
 import { reviews } from '@/lib/reviewsData';
-import Badge from '@/app/components/ui/Badge';
 
 export default function ClientReviewsSection() {
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -68,19 +67,11 @@ export default function ClientReviewsSection() {
     };
 
     return (
-        <section className="py-24 bg-gradient-to-br from-gray-50 via-white to-blue-50 relative overflow-hidden">
-            {/* Éléments décoratifs de fond */}
-            <div className="absolute inset-0 opacity-5">
-                <div className="absolute top-20 right-20 w-64 h-64 bg-[#303F9F] rounded-full blur-3xl"></div>
-                <div className="absolute bottom-20 left-20 w-80 h-80 bg-green-400 rounded-full blur-3xl"></div>
-            </div>
+        <section className="py-24 relative overflow-hidden">
 
             <div className="max-w-7xl mx-auto px-6 relative z-10">
                 {/* Header avec badge cohérent */}
                 <div className="text-center mb-20">
-                    <Badge className="mb-6">
-                        Avis Clients
-                    </Badge>
                     <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
                         Ce que disent nos clients
                     </h2>
@@ -88,23 +79,7 @@ export default function ClientReviewsSection() {
                         La satisfaction de nos clients est notre priorité. Découvrez leurs témoignages authentiques.
                     </p>
 
-                    {/* Statistiques de satisfaction */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-2xl mx-auto">
-                        <div className="text-center">
-                            <div className="text-3xl font-bold text-[#303F9F] mb-1">98%</div>
-                            <div className="text-sm text-gray-600">Clients satisfaits</div>
-                        </div>
-                        <div className="text-center">
-                            <div className="flex justify-center mb-1">
-                                {renderStars(4.5)}
-                            </div>
-                            <div className="text-sm text-gray-600">Note moyenne</div>
-                        </div>
-                        <div className="text-center">
-                            <div className="text-3xl font-bold text-[#303F9F] mb-1">50+</div>
-                            <div className="text-sm text-gray-600">Avis positifs</div>
-                        </div>
-                    </div>
+                    
                 </div>
 
                 {/* Navigation Buttons + Grid Container */}

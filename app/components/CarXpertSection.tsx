@@ -1,23 +1,14 @@
 'use client'
 
 import Image from 'next/image';
-import Badge from '@/app/components/ui/Badge';
 
 export default function CarXpertSection() {
     return (
-        <div className="pb-24 bg-linear-to-br from-gray-50 via-white to-blue-50 relative overflow-hidden">
-            {/* Éléments décoratifs de fond */}
-            <div className="absolute inset-0 opacity-5">
-                <div className="absolute top-20 left-20 w-72 h-72 bg-[#303F9F] rounded-full blur-3xl"></div>
-                <div className="absolute bottom-20 right-20 w-96 h-96 bg-green-500 rounded-full blur-3xl"></div>
-            </div>
+        <div className="pb-24 relative overflow-hidden">
 
             <div className="max-w-7xl mx-auto px-6 relative z-10">
                 {/* Header de section avec animation */}
                 <div className="text-center mb-20">
-                    <Badge className="mb-6">
-                        Réseau de confiance
-                    </Badge>
                     <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
                         Membre du réseau
                         <div className="flex justify-center mt-6">
@@ -127,10 +118,10 @@ export default function CarXpertSection() {
                         </div>
 
                         {/* Badges flottants */}
-                        <div className="absolute -top-4 -left-4 bg-white rounded-2xl px-4 py-2 shadow-lg border border-gray-100">
+                        <div className="absolute -top-4 -left-4 bg-[#303F9F] rounded-2xl px-4 py-2 shadow-lg">
                             <div className="flex items-center space-x-2">
                                 <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                                <span className="text-sm font-medium text-gray-900">Certifié</span>
+                                <span className="text-sm font-medium text-white">Certifié</span>
                             </div>
                         </div>
 

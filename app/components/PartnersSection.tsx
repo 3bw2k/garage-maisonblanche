@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import ModernButton from '@/app/components/ui/ModernButton';
-import Badge from '@/app/components/ui/Badge';
 
 export default function LogoBandSection() {
     const logos = [
@@ -58,19 +57,11 @@ export default function LogoBandSection() {
     ];
 
     return (
-        <section className="bg-gradient-to-b from-white to-gray-50 relative overflow-hidden">
-            {/* Éléments décoratifs de fond */}
-            <div className="absolute inset-0 opacity-5">
-                <div className="absolute top-10 left-1/4 w-64 h-64 bg-[#303F9F] rounded-full blur-3xl"></div>
-                <div className="absolute bottom-10 right-1/4 w-80 h-80 bg-blue-400 rounded-full blur-3xl"></div>
-            </div>
+        <section className="relative overflow-hidden">
 
             <div className="max-w-7xl mx-auto px-6 relative z-10">
                 {/* Header avec badge cohérent */}
                 <div className="text-center mb-10">
-                    <Badge className="mb-6">
-                        Nos Partenaires
-                    </Badge>
                     <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
                         Un réseau de confiance
                     </h2>
@@ -81,7 +72,7 @@ export default function LogoBandSection() {
                 </div>
 
                 {/* Grid des logos avec design premium */}
-                <div className="bg-white rounded-3xl p-8 md:p-12 shadow-2xl border border-gray-100 mb-8">
+                <div className="p-8 md:p-12 mb-8">
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         {logos.map((logo, index) => (
                             <a

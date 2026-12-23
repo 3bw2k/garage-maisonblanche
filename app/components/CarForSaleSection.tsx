@@ -3,7 +3,6 @@
 import { carsData } from '@/lib/data';
 import CarCard from '@/app/components/ui/CarCard';
 import ModernButton from '@/app/components/ui/ModernButton';
-import Badge from '@/app/components/ui/Badge';
 
 export default function CarForSaleSection() {
     // Afficher seulement les 3 premiers véhicules sur la page d'accueil
@@ -14,9 +13,6 @@ export default function CarForSaleSection() {
             <div className="max-w-7xl mx-auto px-6">
                 {/* Header moderne avec badge */}
                 <div className="text-center mb-16">
-                    <Badge className="mb-6">
-                        Véhicules d&apos;Occasion
-                    </Badge>
                     <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
                         Découvrez nos véhicules
                     </h2>
