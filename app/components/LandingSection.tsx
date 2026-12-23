@@ -9,14 +9,14 @@ import ModernButton from "@/app/components/ui/ModernButton";
 
 export default function LandingSection() {
     return (
-        <section className="relative min-h-[100dvh] w-full overflow-hidden font-sans flex flex-col justify-between pt-28 pb-8 md:py-0">
+        <section className="relative min-h-[100dvh] w-full overflow-hidden flex flex-col justify-between pt-28 pb-8 md:py-0">
             {/* Background Image with Gradient Overlay */}
             <div className="absolute inset-0 z-0">
                 <Image
                     src={Background}
                     alt="Atelier Garage Maison Blanche"
                     fill
-                    className="object-cover object-center blur-[2px]"
+                    className="object-cover object-center"
                     priority
                     placeholder="blur"
                     sizes="100vw"
@@ -35,16 +35,12 @@ export default function LandingSection() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
                     >
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-900/40 border border-blue-500/30 backdrop-blur-sm mb-4">
-                            <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
-                            <span className="text-blue-100 text-xs sm:text-sm font-semibold tracking-wider uppercase">Garage Maison-Blanche SA</span>
-                        </div>
                         <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white leading-tight drop-shadow-lg mb-3 md:mb-4">
                             Réparation et Maintenance <br />
                             <span className="text-2xl sm:text-3xl md:text-5xl font-semibold">Toutes Marques</span>
                         </h1>
                         <p className="text-sm sm:text-base md:text-xl text-gray-100 mb-6 md:mb-10 leading-relaxed max-w-xl drop-shadow-md">
-                            L&apos;avenir c&apos;est maintenant. Nous transformons vos ambitions en réalités durables avec une expertise multimarque de pointe.
+                            Entretien, freins, pneus, climatisation et préparation à l&apos;expertise, à Chancy.
                         </p>
 
                         <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 items-stretch sm:items-center">
@@ -73,37 +69,9 @@ export default function LandingSection() {
                 </div>
             </div>
 
-            {/* Bottom Section: Stats & Feature Card */}
-            <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pb-6 md:pb-12 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
-                {/* Bottom Left: Stats */}
-                <div className="flex gap-4 sm:gap-8 md:gap-16 text-white w-full md:w-auto justify-between sm:justify-start">
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 0.5, duration: 1 }}
-                    >
-                        <div className="text-2xl sm:text-3xl md:text-4xl font-bold mb-0.5 drop-shadow-md">5k+</div>
-                        <div className="text-[10px] sm:text-xs md:text-sm text-gray-200 uppercase tracking-wider drop-shadow-sm">Réparations</div>
-                    </motion.div>
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 0.6, duration: 1 }}
-                    >
-                        <div className="text-2xl sm:text-3xl md:text-4xl font-bold mb-0.5 drop-shadow-md">CarXpert</div>
-                        <div className="text-[10px] sm:text-xs md:text-sm text-gray-200 uppercase tracking-wider drop-shadow-sm">Partenaire</div>
-                    </motion.div>
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 0.7, duration: 1 }}
-                    >
-                        <div className="text-2xl sm:text-3xl md:text-4xl font-bold mb-0.5 drop-shadow-md">25</div>
-                        <div className="text-[10px] sm:text-xs md:text-sm text-gray-200 uppercase tracking-wider drop-shadow-sm">Années d&apos;Expérience</div>
-                    </motion.div>
-                </div>
-
-                {/* Bottom Right: Feature Card (Glassmorphism) */}
+            {/* En bas à droite : la carte de la station-service */}
+            <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pb-6 md:pb-12 flex justify-end">
+                {/* Feature Card (Glassmorphism) */}
                 <motion.div
                     className="z-20 hidden md:block hover:scale-105 transition-all duration-300 shrink-0"
                     initial={{ opacity: 0 }}
