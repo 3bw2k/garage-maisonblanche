@@ -112,13 +112,13 @@ export default function ServicesContent() {
 
                     {/* Team Grid avec design moderne */}
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                        {/* Anthony Legrand */}
+                        {/* Anthony Lanero */}
                         <div className="group relative bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
                             <div className="relative mb-6">
                                 <div className="relative w-full h-56 rounded-lg overflow-hidden bg-linear-to-br from-blue-100 to-blue-200">
                                     <Image
                                         src="/team/Anthony L.JPG"
-                                        alt="Anthony Legrand - Mécanicien automobile"
+                                        alt="Anthony Lanero - Mécanicien automobile"
                                         fill
                                         className="object-cover"
                                         quality={95}
