@@ -1,9 +1,10 @@
-'use client'
-
 import Image from 'next/image';
-import ModernButton from '@/app/components/ui/ModernButton';
+import Button from '@/app/components/ui/Button';
+import Container from '@/app/components/ui/Container';
+import SectionTitle from '@/app/components/ui/SectionTitle';
+import { ExternalLinkIcon } from '@/app/components/ui/icons';
 
-export default function LogoBandSection() {
+export default function PartnersSection() {
     const logos = [
         {
             name: "carXpert Garages",
@@ -58,18 +59,12 @@ export default function LogoBandSection() {
 
     return (
         <section id="partenaires" className="relative overflow-hidden scroll-mt-40">
-
-            <div className="max-w-7xl mx-auto px-6 relative z-10">
-                {/* Header avec badge cohérent */}
-                <div className="text-center mb-10">
-                    <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                        Un réseau de confiance
-                    </h2>
-                    <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-                        Nous collaborons avec les meilleurs partenaires pour vous garantir
-                        des services de qualité et des pièces d&apos;origine authentiques.
-                    </p>
-                </div>
+            <Container>
+                <SectionTitle
+                    title="Un réseau de confiance"
+                    description="Nous collaborons avec les meilleurs partenaires pour vous garantir des services de qualité et des pièces d'origine authentiques."
+                    className="mb-10"
+                />
 
                 {/* Grid des logos avec design premium */}
                 <div className="p-8 md:p-12 mb-8">
@@ -96,16 +91,14 @@ export default function LogoBandSection() {
 
                                 {/* Informations partenaire */}
                                 <div className="text-center">
-                                    <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-[#303F9F] transition-colors">{logo.name}</h3>
+                                    <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-brand transition-colors">{logo.name}</h3>
                                     <p className="text-sm text-gray-600 leading-relaxed">{logo.description}</p>
                                 </div>
 
                                 {/* Icône de lien externe */}
                                 <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                    <div className="w-8 h-8 bg-[#303F9F] rounded-full flex items-center justify-center">
-                                        <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                        </svg>
+                                    <div className="w-8 h-8 bg-brand rounded-full flex items-center justify-center">
+                                        <ExternalLinkIcon className="w-4 h-4 text-white" />
                                     </div>
                                 </div>
                             </a>
@@ -120,19 +113,12 @@ export default function LogoBandSection() {
                         <p className="text-md text-gray-600 mb-4 leading-relaxed">
                             Rejoignez notre réseau de partenaires.
                         </p>
-                        <div className="flex flex-col sm:flex-row gap-2 justify-center">
-                            <ModernButton
-                                href="/contact"
-                                variant="primary"
-                                size="md"
-                                showArrow={true}
-                            >
-                                Devenir partenaire
-                            </ModernButton>
-                        </div>
+                        <Button href="/contact" size="md" showArrow className="w-full sm:w-auto">
+                            Devenir partenaire
+                        </Button>
                     </div>
                 </div>
-            </div>
+            </Container>
         </section>
     );
 }

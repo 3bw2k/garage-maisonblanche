@@ -5,23 +5,15 @@ import CarForSaleSection from "@/app/components/CarForSaleSection";
 import AboutSection from "@/app/components/AboutSection";
 import CarXpertSection from "@/app/components/CarXpertSection";
 
-
 export default function Home() {
   return (
-    <>
-      <div className="w-full">
-        <LandingSection />
-        <div className="py-12"></div>
-        <AboutSection />
-        <div className="py-12"></div>
-        <PartnersSection />
-        <div className="py-12"></div>
-        <CarXpertSection />
-        <div className="py-12"></div>
-        <CarForSaleSection />
-        <div className="py-12"></div>
-        <ClientReviewsSection />
-      </div>
-    </>
+    <div className="flex flex-col gap-24">
+      <LandingSection />
+      <AboutSection />
+      <PartnersSection />
+      <CarXpertSection />
+      <CarForSaleSection />
+      <ClientReviewsSection />
+    </div>
   );
 }

@@ -57,7 +57,7 @@ export default function SeasonalBanner({ spacer = false }: { spacer?: boolean })
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="overflow-hidden bg-[#303F9F] text-white relative z-50 select-none"
+            className="overflow-hidden bg-brand text-white relative z-50 select-none"
             aria-label="Fermeture du garage"
         >
             <ClosureStrip period={period} />

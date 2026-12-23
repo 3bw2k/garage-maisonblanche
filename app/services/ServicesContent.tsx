@@ -1,322 +1,173 @@
 'use client'
 
 import Image from 'next/image';
-import ModernButton from '@/app/components/ui/ModernButton';
 import { Zap, Disc, CircleDot, Layers, Car, Wind, ClipboardCheck, Droplets, Fan, Laptop, Battery, Activity, Repeat, Settings, Warehouse, Scan } from 'lucide-react';
-import { motion } from "framer-motion";
+import { motion } from 'framer-motion';
+import Button from '@/app/components/ui/Button';
+import Card from '@/app/components/ui/Card';
+import CheckItem from '@/app/components/ui/CheckItem';
+import Container from '@/app/components/ui/Container';
+import SectionTitle from '@/app/components/ui/SectionTitle';
 
+const services = [
+    // Top 6 Featured Services
+    { icon: ClipboardCheck, title: "Préparation expertise", featured: true, description: "Préparation minutieuse pour une expertise réussie." },
+    { icon: Fan, title: "Service climatisation", featured: true, description: "Entretien et recharge pour un air sain et frais." },
+    { icon: Disc, title: "Freins", featured: true, description: "Sécurité maximale avec nos forfaits freinage." },
+    { icon: Laptop, title: "Diagnostic électronique", featured: true, description: "Analyse précise avec valise multi-marques." },
+    { icon: CircleDot, title: "Pneus toutes marques", featured: true, description: "Vente, montage et équilibrage de vos pneus." },
+    { icon: Repeat, title: "Courroie de distribution", featured: true, description: "Remplacement préventif pour la santé du moteur." },
+
+    // Other Services
+    { icon: Wind, title: "Contrôle antipollution" },
+    { icon: Droplets, title: "Lavage châssis moteur" },
+    { icon: Zap, title: "Electricité" },
+    { icon: Disc, title: "Rectification disque de frein" },
+    { icon: Zap, title: "Alternateur - Démarreur" },
+    { icon: Scan, title: "Remplacement pare-brise" },
+    { icon: Settings, title: "Montage équilibrage" },
+    { icon: Warehouse, title: "Gardiennage pneus-roues" },
+    { icon: Wind, title: "Echappement" },
+    { icon: Activity, title: "Amortisseurs" },
+    { icon: Layers, title: "Service multi-marque" },
+    { icon: CircleDot, title: "Embrayage" },
+    { icon: Battery, title: "Batterie" },
+    { icon: Car, title: "Prise en charge carrosserie" }
+];
+
+const mainServices = services.filter(s => s.featured);
+const otherServices = services.filter(s => !s.featured);
+
+const team = [
+    { name: 'Anthony Lanero', role: 'Mécanicien automobile', photo: '/team/Anthony L.JPG', initials: 'AL' },
+    { name: 'Quentin Weiss', role: 'Mécanicien automobile', photo: '/team/Quentin Weiss.JPG', initials: 'QW' },
+    { name: 'Jean-François Höhn', role: 'Directeur', initials: 'JH' },
+    { name: 'Miguel Teixeira', role: 'Apprenti mécanicien 3ème année', initials: 'MT' },
+];
 
 export default function ServicesContent() {
-    const services = [
-        // Top 6 Featured Services
-        { icon: ClipboardCheck, title: "Préparation expertise", image: "/services/expertise.png", featured: true, description: "Préparation minutieuse pour une expertise réussie." },
-        { icon: Fan, title: "Service climatisation", image: "/services/ac.png", featured: true, description: "Entretien et recharge pour un air sain et frais." },
-        { icon: Disc, title: "Freins", image: "/services/brakes.png", featured: true, description: "Sécurité maximale avec nos forfaits freinage." },
-        { icon: Laptop, title: "Diagnostic électronique", image: "/services/diagnostic.png", featured: true, description: "Analyse précise avec valise multi-marques." },
-        { icon: CircleDot, title: "Pneus toutes marques", image: "/services/tires.png", featured: true, description: "Vente, montage et équilibrage de vos pneus." },
-        { icon: Repeat, title: "Courroie de distribution", image: "/services/timing-belt.png", featured: true, description: "Remplacement préventif pour la santé du moteur." },
-
-        // Other Services
-        { icon: Wind, title: "Contrôle antipollution", image: "/services/pollution.png" },
-        { icon: Droplets, title: "Lavage châssis moteur", image: "/services/washing.png" },
-        { icon: Zap, title: "Electricité", image: "/services/electricity.png" },
-        { icon: Disc, title: "Rectification disque de frein", image: "/services/brakes-fix.png" },
-        { icon: Zap, title: "Alternateur - Démarreur", image: "/services/alternator.png" },
-        { icon: Scan, title: "Remplacement pare-brise", image: "/services/windshield.png" },
-        { icon: Settings, title: "Montage équilibrage", image: "/services/mounting.png" },
-        { icon: Warehouse, title: "Gardiennage pneus-roues", image: "/services/storage.png" },
-        { icon: Wind, title: "Echappement", image: "/services/exhaust.png" },
-        { icon: Activity, title: "Amortisseurs", image: "/services/suspension.png" },
-        { icon: Layers, title: "Service multi-marque", image: "/services/multibrand.png" },
-        { icon: CircleDot, title: "Embrayage", image: "/services/clutch.png" },
-        { icon: Battery, title: "Batterie", image: "/services/battery.png" },
-        { icon: Car, title: "Prise en charge carrosserie", image: "/services/bodywork.png" }
-    ];
-
-    const otherServices = services.filter(s => !s.featured);
-    const mainServices = services.filter(s => s.featured);
-
     return (
         <div className="min-h-screen bg-gray-50">
-            {/* Hero Section avec design moderne */}
-            <div className="relative py-12 pt-32 bg-gray-50 overflow-hidden">
-                <div className="max-w-6xl mx-auto px-6 text-center relative z-10">
-                    <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-                        Excellence en mécanique automobile
-                    </h1>
-                    <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-                        Découvrez notre gamme complète de services professionnels pour l&apos;entretien et la réparation de votre véhicule
-                    </p>
+            <Container size="md" className="pt-32 pb-12">
+                <SectionTitle
+                    as="h1"
+                    size="lg"
+                    title="Excellence en mécanique automobile"
+                    description="Découvrez notre gamme complète de services professionnels pour l'entretien et la réparation de votre véhicule"
+                />
+            </Container>
+
+            <Container size="md" className="py-8">
+                <SectionTitle size="sm" title="Nos services principaux" className="mb-10" />
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {mainServices.map((service) => (
+                        <Card key={service.title}>
+                            <service.icon className="w-8 h-8 text-brand mb-4" />
+                            <h3 className="text-lg font-bold text-gray-900 mb-1">{service.title}</h3>
+                            <p className="text-gray-600">{service.description}</p>
+                        </Card>
+                    ))}
                 </div>
-            </div>
+            </Container>
 
-            {/* 1. Services principaux */}
-            <div className="py-8 bg-gray-50">
-                <div className="max-w-6xl mx-auto px-6">
-                    <h2 className="text-4xl font-bold text-gray-900 mb-10 text-center">Nos services principaux</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {mainServices.map((service) => (
-                            <div key={service.title} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
-                                <service.icon className="w-8 h-8 text-[#303F9F] mb-4" />
-                                <h3 className="text-lg font-bold text-gray-900 mb-1">{service.title}</h3>
-                                <p className="text-gray-600">{service.description}</p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </div>
-
-            {/* 2. OTHER SERVICES (Compact List) */}
-            <div className="py-16 bg-gray-50 relative overflow-hidden">
-                <div className="max-w-7xl mx-auto px-6 relative z-10">
-                    <div className="text-center mb-16">
-                        <h2 className="text-4xl font-bold text-gray-900 mb-4">Nos autres services</h2>
-                        <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
-                            Une expertise complète pour répondre à chaque besoin spécifique de votre véhicule, avec la même exigence de qualité.
-                        </p>
-                    </div>
-
-                    <div className="flex flex-wrap justify-center gap-3 sm:gap-6">
-                        {otherServices.map((service, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: index * 0.05 }}
-                                className="group w-[calc(50%-6px)] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(25%-18px)] bg-white rounded-2xl p-3 sm:p-5 shadow-sm hover:shadow-xl border border-gray-100 transition-all duration-300 transform hover:-translate-y-1 flex flex-col sm:flex-row items-center text-center sm:text-left cursor-default"
-                            >
-                                <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center text-[#303F9F] transition-colors duration-300 mb-1 sm:mb-0 sm:mr-4 shrink-0">
+            <Container className="py-16">
+                <SectionTitle
+                    size="sm"
+                    title="Nos autres services"
+                    description="Une expertise complète pour répondre à chaque besoin spécifique de votre véhicule, avec la même exigence de qualité."
+                    className="mb-16"
+                />
+                <div className="flex flex-wrap justify-center gap-3 sm:gap-6">
+                    {otherServices.map((service, index) => (
+                        <motion.div
+                            key={service.title}
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: index * 0.05 }}
+                            className="w-[calc(50%-6px)] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(25%-18px)]"
+                        >
+                            <Card className="p-3 sm:p-5 h-full flex flex-col sm:flex-row items-center text-center sm:text-left hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                                <div className="w-8 h-8 sm:w-12 sm:h-12 flex items-center justify-center text-brand mb-1 sm:mb-0 sm:mr-4 shrink-0">
                                     <service.icon className="w-6 h-6" />
                                 </div>
-                                <span className="text-sm sm:text-base font-semibold text-gray-800 transition-colors">{service.title}</span>
-                            </motion.div>
-                        ))}
-                    </div>
+                                <span className="text-sm sm:text-base font-semibold text-gray-800">{service.title}</span>
+                            </Card>
+                        </motion.div>
+                    ))}
                 </div>
-            </div>
+            </Container>
 
-
-            {/* Notre équipe Section - Design moderne */}
-            <div className="py-12 bg-gray-50">
-                <div className="max-w-6xl mx-auto px-6">
-                    {/* Header moderne avec design asymétrique */}
-                    <div className="text-center mb-16">
-                        <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                            Des experts passionnés
-                        </h2>
-                        <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-                            Une équipe de professionnels dévoués qui met son expertise au service de votre véhicule
-                        </p>
-                    </div>
-
-                    {/* Team Grid avec design moderne */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                        {/* Anthony Lanero */}
-                        <div className="group relative bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
-                            <div className="relative mb-6">
-                                <div className="relative w-full h-56 rounded-lg overflow-hidden bg-linear-to-br from-blue-100 to-blue-200">
-                                    <Image
-                                        src="/team/Anthony L.JPG"
-                                        alt="Anthony Lanero - Mécanicien automobile"
-                                        fill
-                                        className="object-cover"
-                                        quality={95}
-                                        priority={false}
-                                    />
-                                    {/* Overlay effet */}
-                                    <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                                </div>
+            <Container size="md" className="py-12">
+                <SectionTitle
+                    title="Des experts passionnés"
+                    description="Une équipe de professionnels dévoués qui met son expertise au service de votre véhicule"
+                    className="mb-16"
+                />
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    {team.map(({ name, role, photo, initials }) => (
+                        <Card key={name} variant="raised" className="p-6 text-center hover:shadow-2xl hover:scale-105 transition-all duration-300">
+                            <div className="relative h-56 mb-6 rounded-lg overflow-hidden bg-linear-to-br from-gray-300 to-gray-400 flex items-center justify-center">
+                                {photo
+                                    ? <Image src={photo} alt={`${name} - ${role}`} fill className="object-cover" quality={95} />
+                                    : <span className="text-gray-600 text-4xl font-light tracking-widest">{initials}</span>}
                             </div>
-                            <div className="text-center">
-                                <h3 className="text-xl font-bold text-gray-900 mb-2">Anthony Lanero</h3>
-                                <p className="text-[#303F9F] font-medium text-sm uppercase tracking-wide">Mécanicien automobile</p>
-                            </div>
-                        </div>
-
-                        {/* Quentin Weiss */}
-                        <div className="group relative bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
-                            <div className="relative mb-6">
-                                <div className="relative w-full h-56 rounded-lg overflow-hidden bg-linear-to-br from-blue-100 to-blue-200">
-                                    <Image
-                                        src="/team/Quentin Weiss.JPG"
-                                        alt="Quentin Weiss - Mécanicien automobile"
-                                        fill
-                                        className="object-cover"
-                                        quality={95}
-                                        priority={false}
-                                    />
-                                    <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                                </div>
-                            </div>
-                            <div className="text-center">
-                                <h3 className="text-xl font-bold text-gray-900 mb-2">Quentin Weiss</h3>
-                                <p className="text-[#303F9F] font-medium text-sm uppercase tracking-wide">Mécanicien automobile</p>
-                            </div>
-                        </div>
-
-                        {/* Jean-François Höhn */}
-                        <div className="group relative bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
-                            <div className="relative mb-6">
-                                <div className="relative w-full h-56 rounded-lg overflow-hidden bg-linear-to-br from-blue-100 to-blue-200">
-                                    <div className="w-full h-full bg-linear-to-br from-gray-300 to-gray-400 flex items-center justify-center">
-                                        <span className="text-gray-600 text-4xl font-light tracking-widest">JH</span>
-                                    </div>
-                                    <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                                </div>
-                            </div>
-                            <div className="text-center">
-                                <h3 className="text-xl font-bold text-gray-900 mb-2">Jean-François Höhn</h3>
-                                <p className="text-[#303F9F] font-medium text-sm uppercase tracking-wide">Directeur</p>
-                            </div>
-                        </div>
-
-                        {/* Miguel Teixeira */}
-                        <div className="group relative bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
-                            <div className="relative mb-6">
-                                <div className="relative w-full h-56 rounded-lg overflow-hidden bg-linear-to-br from-blue-100 to-blue-200">
-                                    <div className="w-full h-full bg-linear-to-br from-gray-300 to-gray-400 flex items-center justify-center">
-                                        <span className="text-gray-600 text-4xl font-light tracking-widest">MT</span>
-                                    </div>
-                                    <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                                </div>
-                            </div>
-                            <div className="text-center">
-                                <h3 className="text-xl font-bold text-gray-900 mb-2">Miguel Teixeira</h3>
-                                <p className="text-[#303F9F] font-medium text-sm uppercase tracking-wide">Apprenti mécanicien 3ème année</p>
-                            </div>
-                        </div>
-                    </div>
+                            <h3 className="text-xl font-bold text-gray-900 mb-2">{name}</h3>
+                            <p className="text-brand font-medium text-sm uppercase tracking-wide">{role}</p>
+                        </Card>
+                    ))}
                 </div>
-            </div>
+            </Container>
 
-            {/* CTA Section avec design premium */}
-            <div className="py-12 bg-gray-50 relative">
-                <div className="max-w-7xl mx-auto px-6 relative z-10">
-                    <div className="mt-4 sm:mt-20 text-center">
-                        <div className="bg-white rounded-3xl p-6 sm:p-12 shadow-2xl border border-gray-100 max-w-4xl mx-auto">
-                            <div className="mb-8">
-                                <h3 className="text-3xl font-bold text-gray-900 mb-4">
-                                    Prêt à confier votre véhicule ?
-                                </h3>
-                                <p className="text-xl text-gray-600">
-                                    Demandez un devis personnalisé et bénéficiez de notre expertise professionnelle
-                                </p>
-                            </div>
+            <Container className="pt-16 sm:pt-32 pb-12">
+                <Card variant="panel" className="p-6 sm:p-12 max-w-4xl mx-auto text-center">
+                    <h3 className="text-3xl font-bold text-gray-900 mb-4">Prêt à confier votre véhicule ?</h3>
+                    <p className="text-xl text-gray-600 mb-8">
+                        Demandez un devis personnalisé et bénéficiez de notre expertise professionnelle
+                    </p>
+                    <Button href="/contact" showArrow>Demander un devis</Button>
+                    <div className="mt-8 mx-auto w-fit sm:w-auto flex flex-col sm:flex-row items-start sm:items-center justify-center gap-2 sm:gap-8 text-sm text-gray-500">
+                        <CheckItem variant="plain">Devis gratuit</CheckItem>
+                        <CheckItem variant="plain">Intervention rapide</CheckItem>
+                        <CheckItem variant="plain">Garantie qualité</CheckItem>
+                    </div>
+                </Card>
+            </Container>
 
-                            <div className="flex justify-center">
-                                <ModernButton href="/contact">
-                                    Demander un devis
-                                </ModernButton>
-                            </div>
-
-                            <div className="mt-8 mx-auto w-fit sm:w-auto flex flex-col sm:flex-row items-start sm:items-center justify-center gap-2 sm:gap-8 text-sm text-gray-500">
-                                <div className="flex items-center space-x-2">
-                                    <svg className="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                    </svg>
-                                    <span>Devis gratuit</span>
-                                </div>
-                                <div className="flex items-center space-x-2">
-                                    <svg className="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                    </svg>
-                                    <span>Intervention rapide</span>
-                                </div>
-                                <div className="flex items-center space-x-2">
-                                    <svg className="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                    </svg>
-                                    <span>Garantie qualité</span>
-                                </div>
-                            </div>
+            <Container size="md" className="py-12">
+                <SectionTitle
+                    title="Restez mobile pendant vos réparations"
+                    description="Profitez de nos véhicules de prêt à partir de 30 CHF/jour pour ne jamais être immobilisé"
+                    className="mb-20"
+                />
+                <Card variant="panel" className="overflow-hidden grid grid-cols-1 lg:grid-cols-2">
+                    <div className="relative h-96 lg:h-auto">
+                        <Image
+                            src="/cars/voiturePret.JPG"
+                            alt="Véhicule de prêt du Garage Maison-Blanche"
+                            fill
+                            className="object-cover"
+                        />
+                        <div className="absolute inset-0 bg-linear-to-r from-black/20 to-transparent" />
+                        <div className="absolute top-6 right-6 bg-brand text-white px-4 py-2 rounded-full font-bold shadow-lg">
+                            dès 30 CHF/jour
                         </div>
                     </div>
-                </div>
-            </div>
 
-            {/* Véhicules de prêt Section - Design cohérent */}
-            <div className="py-12 bg-gray-50 relative overflow-hidden">
-                <div className="max-w-6xl mx-auto px-6 relative z-10">
-                    {/* Titre */}
-                    <div className="text-center mb-20">
-                        <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                            Restez mobile pendant vos réparations
-                        </h2>
-                        <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-                            Profitez de nos véhicules de prêt à partir de 30 CHF/jour pour ne jamais être immobilisé
-                        </p>
-                    </div>
-
-                    {/* Contenu principal avec image */}
-                    <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
-                        <div className="grid grid-cols-1 lg:grid-cols-2">
-                            {/* Image côté gauche */}
-                            <div className="relative h-96 lg:h-auto">
-                                <Image
-                                    src="/cars/voiturePret.JPG"
-                                    alt="Véhicule de prêt du Garage Maison-Blanche"
-                                    fill
-                                    className="object-cover"
-                                    priority={false}
-                                />
-                                {/* Overlay gradient pour améliorer la lisibilité */}
-                                <div className="absolute inset-0 bg-linear-to-r from-black/20 to-transparent"></div>
-
-                                {/* Badge prix flottant */}
-                                <div className="absolute top-6 right-6 bg-[#303F9F] text-white px-4 py-2 rounded-full font-bold text-md shadow-lg">
-                                    dès 30 CHF/jour
-                                </div>
-                            </div>
-
-                            {/* Contenu côté droit */}
-                            <div className="p-6 sm:p-8 lg:p-12 flex flex-col justify-center">
-                                <div className="space-y-6">
-                                    {/* Points forts avec icônes */}
-                                    <div className="space-y-4">
-                                        <div className="flex items-start space-x-3">
-                                            <div className="w-6 h-6 min-w-6 min-h-6 bg-green-100 rounded-full flex items-center justify-center mt-0.5 shrink-0">
-                                                <svg className="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                                                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                                </svg>
-                                            </div>
-                                            <div>
-                                                <p className="text-gray-700 leading-relaxed">
-                                                    <span className="font-semibold text-[#303F9F]">Véhicule à disposition dès 30 CHF/jour</span> avec boîte automatique ou manuelle
-                                                </p>
-                                            </div>
-                                        </div>
-
-                                        <div className="flex items-start space-x-3">
-                                            <div className="w-6 h-6 min-w-6 min-h-6 bg-green-100 rounded-full flex items-center justify-center mt-0.5 shrink-0">
-                                                <svg className="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                                                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                                </svg>
-                                            </div>
-                                            <div>
-                                                <p className="text-gray-700 leading-relaxed">
-                                                    <span className="font-semibold text-green-600">Service gratuit</span> : prise en charge à domicile dans un rayon de 10 km
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* CTA amélioré */}
-                                    <div className="pt-6">
-                                        <ModernButton href="/contact">
-                                            Réserver maintenant
-                                        </ModernButton>
-
-                                        <p className="text-sm text-gray-500 mt-3">
-                                            Contactez-nous pour plus d&apos;informations
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
+                    <div className="p-6 sm:p-8 lg:p-12 space-y-4">
+                        <CheckItem variant="soft">
+                            <span className="font-semibold text-brand">Véhicule à disposition dès 30 CHF/jour</span> avec boîte automatique ou manuelle
+                        </CheckItem>
+                        <CheckItem variant="soft">
+                            <span className="font-semibold text-green-600">Service gratuit</span> : prise en charge à domicile dans un rayon de 10 km
+                        </CheckItem>
+                        <div className="pt-8">
+                            <Button href="/contact" showArrow>Réserver maintenant</Button>
+                            <p className="text-sm text-gray-500 mt-3">Contactez-nous pour plus d&apos;informations</p>
                         </div>
                     </div>
-                </div>
-            </div>
+                </Card>
+            </Container>
         </div>
     );
 }

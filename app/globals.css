@@ -1,4 +1,11 @@
 @import "tailwindcss";
+
+/* Couleurs du site : bg-brand, text-brand, border-brand, hover:bg-brand-dark… */
+@theme {
+  --color-brand: #303F9F;
+  --color-brand-dark: #283593;
+}
+
 /* Sur ordinateur, tout est un peu plus petit et plus fin */
 @media (min-width: 768px) {
   html {

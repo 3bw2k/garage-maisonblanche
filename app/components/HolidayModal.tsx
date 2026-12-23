@@ -62,10 +62,10 @@ export default function HolidayModal() {
                             {/* Header Section */}
                             <div className="flex flex-col items-center justify-center space-y-2">
                                 {/* <div className="bg-blue-50 p-3 rounded-full mb-2">
-                                    <Snowflake className="text-[#303F9F] w-8 h-8" />
+                                    <Snowflake className="text-brand w-8 h-8" />
                                 </div> */}
 
-                                <h2 className="text-3xl md:text-5xl font-bold text-[#303F9F] tracking-tight">
+                                <h2 className="text-3xl md:text-5xl font-bold text-brand tracking-tight">
                                     Garage Maison-Blanche SA
                                 </h2>
                                 <p className="text-xl md:text-2xl text-gray-500 font-medium">
@@ -84,7 +84,7 @@ export default function HolidayModal() {
                             {/* Reopening Section */}
                             <div className="flex flex-col items-center gap-2 pt-2">
                                 <p className="text-lg text-gray-600">Nous nous réjouissons de vous retrouver dès le</p>
-                                <div className="inline-flex items-center gap-2 bg-[#303F9F] text-white px-6 py-3 rounded-lg shadow-md">
+                                <div className="inline-flex items-center gap-2 bg-brand text-white px-6 py-3 rounded-lg shadow-md">
                                     <CalendarCheck className="w-5 h-5" />
                                     <span className="text-lg font-bold">Lundi 5 Janvier 2026</span>
                                 </div>
@@ -92,7 +92,7 @@ export default function HolidayModal() {
 
                             {/* Signature */}
                             <div className="pt-6 flex justify-end">
-                                <p className="text-xl text-[#303F9F] font-bold italic">
+                                <p className="text-xl text-brand font-bold italic">
                                     Jean-François Höhn
                                 </p>
                             </div>

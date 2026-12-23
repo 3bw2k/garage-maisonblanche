@@ -1,36 +1,24 @@
-import { ReactNode } from 'react';
-
 interface SectionTitleProps {
-    title: string;
-    subtitle?: string;
-    description?: string;
-    centered?: boolean;
-    children?: ReactNode;
+    title: React.ReactNode;
+    description?: React.ReactNode;
+    as?: 'h1' | 'h2';
+    size?: 'sm' | 'md' | 'lg';
+    /** Marge sous le titre. */
+    className?: string;
 }
 
-export default function SectionTitle({
-    title,
-    subtitle,
-    description,
-    centered = true,
-    children,
-}: SectionTitleProps) {
+const sizes = {
+    sm: { title: 'text-4xl', gap: 'mb-4', description: 'max-w-2xl' },
+    md: { title: 'text-4xl md:text-5xl', gap: 'mb-6', description: 'max-w-3xl' },
+    lg: { title: 'text-4xl md:text-6xl', gap: 'mb-6', description: 'max-w-3xl' },
+};
+
+export default function SectionTitle({ title, description, as: Heading = 'h2', size = 'md', className = '' }: SectionTitleProps) {
+    const s = sizes[size];
     return (
-        <div className={`mb-12 ${centered ? 'text-center' : ''}`}>
-            {subtitle && (
-                <div className="text-sm font-semibold text-red uppercase tracking-widest mb-3">
-                    {subtitle}
-                </div>
-            )}
-            <h2 className="text-3xl md:text-4xl font-bold text-navy-dark mb-4">
-                {title}
-            </h2>
-            {description && (
-                <p className="text-lg text-text-light max-w-2xl mx-auto">
-                    {description}
-                </p>
-            )}
-            {children}
+        <div className={`text-center ${className}`}>
+            <Heading className={`${s.title} font-bold text-gray-900 ${description ? s.gap : ''}`}>{title}</Heading>
+            {description && <p className={`text-xl text-gray-600 ${s.description} mx-auto leading-relaxed`}>{description}</p>}
         </div>
     );
 }

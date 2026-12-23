@@ -56,7 +56,7 @@ export default function MobileContactBar() {
                     <a
                         href="/api/vcard"
                         onClick={handleAddContact}
-                        className="flex-1 h-11 rounded-full bg-[#303F9F] hover:bg-[#283593] active:scale-98 text-white font-semibold text-[11px] uppercase tracking-wider flex items-center justify-center gap-2 shadow-md shadow-blue-900/20 transition-all px-4 cursor-pointer"
+                        className="flex-1 h-11 rounded-full bg-brand hover:bg-brand-dark active:scale-98 text-white font-semibold text-[11px] uppercase tracking-wider flex items-center justify-center gap-2 shadow-md shadow-blue-900/20 transition-all px-4 cursor-pointer"
                     >
                         <UserPlus size={17} />
                         <span>Ajouter aux contacts</span>

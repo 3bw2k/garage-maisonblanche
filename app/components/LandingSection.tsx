@@ -5,7 +5,7 @@ import Background from '@/public/photoGarage.jpg'
 import { motion } from "framer-motion";
 import { ArrowRight, Phone, MapPin } from "lucide-react";
 
-import ModernButton from "@/app/components/ui/ModernButton";
+import Button from "@/app/components/ui/Button";
 
 export default function LandingSection() {
     return (
@@ -45,25 +45,22 @@ export default function LandingSection() {
 
                         <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 items-stretch sm:items-center">
                             {/* Phone CTA */}
-                            <ModernButton
+                            <Button
                                 href="tel:+41227560404"
-                                variant="primary"
                                 className="rounded-full! px-6 text-sm md:text-base py-3"
-                                icon={<span className="text-white bg-transparent rounded-full"><Phone className="w-5 h-5 md:w-6 md:h-6" /></span>}
-                                showArrow={false}
+                                icon={<Phone className="w-5 h-5 md:w-6 md:h-6" />}
                             >
                                 Prendre Rendez-vous
-                            </ModernButton>
-                            <ModernButton
+                            </Button>
+                            <Button
                                 href="https://www.google.com/maps/search/?api=1&query=Garage+Maison-Blanche+500+Route+de+Chancy+1284+Chancy"
                                 variant="glass"
                                 className="rounded-full! px-6 text-sm md:text-base py-3"
-                                icon={<span className="text-white bg-transparent rounded-full"><MapPin className="w-5 h-5 md:w-6 md:h-6" /></span>}
-                                showArrow={false}
+                                icon={<MapPin className="w-5 h-5 md:w-6 md:h-6" />}
                                 target="_blank"
                             >
                                 Itinéraire
-                            </ModernButton>
+                            </Button>
                         </div>
                     </motion.div>
                 </div>
