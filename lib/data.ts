@@ -63,7 +63,7 @@ export const carsData: Car[] = [
         transmission: 'Manuel',
         images: ['/cars/mg-mgf/1.jpg', '/cars/mg-mgf/2.jpg', '/cars/mg-mgf/3.jpg', '/cars/mg-mgf/4.jpg', '/cars/mg-mgf/5.jpg', '/cars/mg-mgf/6.jpg', '/cars/mg-mgf/7.jpg', '/cars/mg-mgf/8.jpg'], // Tableau d'images (dupliqué pour test)
 
-        description: 'Magnifique MG MGF 1.8i Cabriolet en très bon état. Expertise du jour (02.2025). Entièrement révisée avec courroie de distribution remplacée, capote neuve, pneus neufs et suspension hydragas neuve. Vendue avec son certificat de conformité européen (COC Europe).',
+        description: 'Magnifique MG MGF 1.8i Cabriolet en très bon état. Expertisée en février 2025. Entièrement révisée avec courroie de distribution remplacée, capote neuve, pneus neufs et suspension hydragas neuve. Vendue avec son certificat de conformité européen (COC Europe).',
         features: ['ABS', 'Climatisation', 'Capote neuve', 'Pneus neufs', 'Hardtop inclus', 'Suspension neuve', 'Service à jour', 'Sièges en cuir', 'Jantes en alliage léger', 'Vitres électriques', 'Verrouillage central', 'Certificat de conformité européen (COC)'],
         specifications: {
             engine: '1.8i (1800 ccm)',
