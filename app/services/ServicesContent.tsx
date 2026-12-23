@@ -13,7 +13,7 @@ export default function ServicesContent() {
         { icon: ClipboardCheck, title: "Préparation expertise", image: "/services/expertise.png", featured: true, description: "Préparation minutieuse pour une expertise réussie." },
         { icon: Fan, title: "Service climatisation", image: "/services/ac.png", featured: true, description: "Entretien et recharge pour un air sain et frais." },
         { icon: Disc, title: "Freins", image: "/services/brakes.png", featured: true, description: "Sécurité maximale avec nos forfaits freinage." },
-        { icon: Laptop, title: "Diagnostique électronique", image: "/services/diagnostic.png", featured: true, description: "Analyse précise avec valise multi-marques." },
+        { icon: Laptop, title: "Diagnostic électronique", image: "/services/diagnostic.png", featured: true, description: "Analyse précise avec valise multi-marques." },
         { icon: CircleDot, title: "Pneus toutes marques", image: "/services/tires.png", featured: true, description: "Vente, montage et équilibrage de vos pneus." },
         { icon: Repeat, title: "Courroie de distribution", image: "/services/timing-belt.png", featured: true, description: "Remplacement préventif pour la santé du moteur." },
 
@@ -35,6 +35,7 @@ export default function ServicesContent() {
     ];
 
     const otherServices = services.filter(s => !s.featured);
+    const mainServices = services.filter(s => s.featured);
 
     return (
         <div className="min-h-screen bg-gray-50">
@@ -59,6 +60,22 @@ export default function ServicesContent() {
                 </div>
             </div>
 
+            {/* 1. Services principaux */}
+            <div className="py-8 bg-gray-50">
+                <div className="max-w-6xl mx-auto px-6">
+                    <h2 className="text-4xl font-bold text-gray-900 mb-10 text-center">Nos services principaux</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {mainServices.map((service) => (
+                            <div key={service.title} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                                <service.icon className="w-8 h-8 text-[#303F9F] mb-4" />
+                                <h3 className="text-lg font-bold text-gray-900 mb-1">{service.title}</h3>
+                                <p className="text-gray-600">{service.description}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+
             {/* 2. OTHER SERVICES (Compact List) */}
             <div className="py-16 bg-gray-50 relative overflow-hidden">
                 <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -66,7 +83,7 @@ export default function ServicesContent() {
                         <Badge className="mb-6">
                             Autres Prestations
                         </Badge>
-                        <h2 className="text-4xl font-bold text-gray-900 mb-4">Tous nos services</h2>
+                        <h2 className="text-4xl font-bold text-gray-900 mb-4">Nos autres services</h2>
                         <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
                             Une expertise complète pour répondre à chaque besoin spécifique de votre véhicule, avec la même exigence de qualité.
                         </p>
