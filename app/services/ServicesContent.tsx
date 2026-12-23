@@ -187,24 +187,6 @@ export default function ServicesContent() {
                             </div>
                         </div>
                     </div>
-
-                    {/* Section statistiques d'équipe */}
-                    <div className="mt-16 bg-white rounded-xl p-8 shadow-lg">
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-                            <div className="border-r border-gray-200 last:border-r-0">
-                                <div className="text-3xl font-bold text-[#303F9F] mb-2">25+</div>
-                                <p className="text-gray-600 font-medium">Années d&apos;expérience cumulées</p>
-                            </div>
-                            <div className="border-r border-gray-200 last:border-r-0">
-                                <div className="text-3xl font-bold text-[#303F9F] mb-2">1000+</div>
-                                <p className="text-gray-600 font-medium">Véhicules entretenus</p>
-                            </div>
-                            <div>
-                                <div className="text-3xl font-bold text-[#303F9F] mb-2">100%</div>
-                                <p className="text-gray-600 font-medium">Clients satisfaits</p>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
 
