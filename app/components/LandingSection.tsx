@@ -9,7 +9,7 @@ import ModernButton from "@/app/components/ui/ModernButton";
 
 export default function LandingSection() {
     return (
-        <section className="relative min-h-[100dvh] w-full overflow-hidden flex flex-col justify-between pt-28 pb-8 md:py-0">
+        <section className="relative min-h-[100dvh] w-full overflow-hidden flex flex-col justify-between pt-28 pb-24 md:py-0">
             {/* Background Image with Gradient Overlay */}
             <div className="absolute inset-0 z-0">
                 <Image
@@ -26,7 +26,7 @@ export default function LandingSection() {
             </div>
 
             {/* Main Content Container */}
-            <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 flex flex-col justify-center flex-1 my-auto">
+            <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 flex flex-col justify-end md:justify-center flex-1 my-auto">
 
                 {/* Center-Left: Headline & CTA */}
                 <div className="max-w-2xl">
