@@ -83,14 +83,14 @@ export function garageStatus(now: Date = new Date()): { isOpen: boolean; label: 
   if (current) return { isOpen: true, label: `Ouvert jusqu’à ${hourLabel(current.end)}` };
 
   const later = todaySlots.find((s) => minutes < toMinutes(s.start));
-  if (later) return { isOpen: false, label: `Ouvre à ${hourLabel(later.start)}` };
+  if (later) return { isOpen: false, label: `On ouvre à ${hourLabel(later.start)}` };
 
   for (let i = 1; i <= 60; i++) {
     const date = addDays(today, i);
     const [first] = slotsOf(date);
     if (first) {
       const day = i === 1 ? 'demain' : i < 7 ? hoursOf(date).day : `le ${shortDate(date)}`;
-      return { isOpen: false, label: `Ouvre ${day} à ${hourLabel(first.start)}` };
+      return { isOpen: false, label: `On ouvre ${day} à ${hourLabel(first.start)}` };
     }
   }
 
