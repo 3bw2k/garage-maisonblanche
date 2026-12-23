@@ -3,6 +3,8 @@ import { Open_Sans } from "next/font/google";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import MobileContactBar from "@/app/components/MobileContactBar";
+import { businessHours } from "@/lib/hoursData";
+import { closures } from "@/lib/closures";
 // import HolidayModal from "@/app/components/HolidayModal";
 import "./globals.css";
 
@@ -54,6 +56,18 @@ export const metadata: Metadata = {
   },
 };
 
+// Horaires pour les moteurs de recherche, tirés de la même source que le site (lib/hoursData.ts) :
+// un créneau par demi-journée, pour que la pause de midi apparaisse.
+const englishDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const ranges = new Map<string, { opens: string; closes: string; dayOfWeek: string[] }>();
+businessHours.forEach(({ slots }, i) => {
+  for (const { start, end } of slots) {
+    const range = ranges.get(`${start}-${end}`) ?? { opens: start, closes: end, dayOfWeek: [] };
+    range.dayOfWeek.push(englishDays[i]);
+    ranges.set(`${start}-${end}`, range);
+  }
+});
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "AutoRepair",
@@ -81,20 +95,15 @@ const jsonLd = {
   "areaServed": [
     "Chancy", "Avully", "Cartigny", "Soral", "Laconnex", "Bernex", "Aire-la-Ville", "Genève"
   ],
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
-      "opens": "07:30",
-      "closes": "18:00"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Friday",
-      "opens": "07:30",
-      "closes": "17:00"
-    }
-  ],
+  "openingHoursSpecification": Array.from(ranges.values(), (range) => ({ "@type": "OpeningHoursSpecification", ...range })),
+  // Fermetures (lib/closures.ts) : 00:00 à 00:00 signifie fermé toute la journée.
+  "specialOpeningHoursSpecification": closures.map(({ from, to }) => ({
+    "@type": "OpeningHoursSpecification",
+    "opens": "00:00",
+    "closes": "00:00",
+    "validFrom": from,
+    "validThrough": to,
+  })),
   "priceRange": "$$",
   "sameAs": [
     "https://www.facebook.com/profile.php?id=100064107662482",
