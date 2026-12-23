@@ -62,6 +62,3 @@ const format = (date: string, options: Intl.DateTimeFormatOptions) =>
 
 /** « 24 déc. » */
 export const shortDate = (date: string) => format(date, { day: 'numeric', month: 'short' }).replace(/^1 /, '1er ');
-
-/** « lundi 4 janvier » */
-export const longDate = (date: string) => format(date, { weekday: 'long', day: 'numeric', month: 'long' });

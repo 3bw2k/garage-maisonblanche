@@ -2,26 +2,36 @@
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Closure, longDate, reopeningDate, shortDate, upcomingClosures } from '@/lib/closures';
+import { addDays, Closure, genevaNow, reopeningDate, shortDate, upcomingClosures } from '@/lib/closures';
 
-/** « Fermé du 31 déc. au 1er janv. » ou, pour plusieurs périodes, « Fermé les 25 déc., 31 déc. et 1er janv. » */
-function closedLabel(period: Closure[]) {
-    const [first] = period;
-    if (period.length === 1) {
-        return first.from === first.to ? `Fermé le ${shortDate(first.from)}` : `Fermé du ${shortDate(first.from)} au ${shortDate(first.to)}`;
-    }
-    const days = period.flatMap(({ from, to }) => (from === to ? [shortDate(from)] : [shortDate(from), shortDate(to)]));
-    return `Fermé les ${days.slice(0, -1).join(', ')} et ${days[days.length - 1]}`;
+/** Un jour par colonne. Une longue fermeture (vacances) tient en une seule colonne. */
+function closedDays(period: Closure[], today: string) {
+    return period.flatMap(({ from, to }) => {
+        if (to > addDays(from, 2)) return [`${shortDate(from)} – ${shortDate(to)}`];
+        const days: string[] = [];
+        for (let day = from > today ? from : today; day <= to; day = addDays(day, 1)) days.push(shortDate(day));
+        return days;
+    });
 }
 
-/** Deux lignes sur mobile, une seule sur grand écran. */
+/** Même format que la station : petit écran, titre puis colonnes ; grand écran, une seule ligne. */
 function ClosureStrip({ period }: { period: Closure[] }) {
+    const holidays = ['12', '01'].includes(period[0].from.slice(5, 7));
+    const columns = closedDays(period, genevaNow().date).map((day) => ({ label: day, value: 'Fermé' }));
+    // Il ne reste qu'une fermeture : on annonce la reprise.
+    if (period.length === 1) columns.push({ label: 'Reprise', value: shortDate(reopeningDate(period[0])) });
+
     return (
-        <div className="max-w-7xl mx-auto px-3 py-2 lg:py-2.5 flex flex-col lg:flex-row items-center justify-center lg:gap-3 text-center">
-            <p className="text-sm font-bold">{closedLabel(period)}</p>
-            <p className="text-xs lg:text-sm text-blue-100">
-                {period.length > 1 ? 'Ouvert les autres jours de semaine' : `Reprise ${longDate(reopeningDate(period[0]))}`}
-            </p>
+        <div className="max-w-7xl mx-auto px-3 py-2 lg:py-2.5 flex flex-col lg:flex-row items-center justify-center gap-1 lg:gap-8">
+            <p className="font-bold text-xs lg:text-sm">{holidays ? 'Horaires des fêtes au garage' : 'Fermeture du garage'}</p>
+            <ul className="flex justify-center">
+                {columns.map(({ label, value }) => (
+                    <li key={label} className="flex flex-col lg:flex-row items-center lg:gap-2 px-3 min-[360px]:px-4 lg:px-6 whitespace-nowrap">
+                        <span className="text-xs lg:text-sm text-blue-100">{label}</span>
+                        <span className="text-sm font-bold text-white">{value}</span>
+                    </li>
+                ))}
+            </ul>
         </div>
     );
 }
