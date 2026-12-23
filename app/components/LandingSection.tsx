@@ -22,7 +22,7 @@ export default function LandingSection() {
                     sizes="100vw"
                 />
                 {/* Gradient overlay - Lighter gradient for readability while keeping background visible */}
-                <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/40 to-black/20 md:from-black/50 md:via-transparent md:to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-r from-black/45 via-black/25 to-black/5 md:from-black/50 md:via-transparent md:to-transparent" />
             </div>
 
             {/* Main Content Container */}
