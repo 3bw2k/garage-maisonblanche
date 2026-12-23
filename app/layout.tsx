@@ -75,8 +75,8 @@ const jsonLd = {
   },
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": 46.138,
-    "longitude": 5.968
+    "latitude": 46.156756,
+    "longitude": 5.990266
   },
   "areaServed": [
     "Chancy", "Avully", "Cartigny", "Soral", "Laconnex", "Bernex", "Aire-la-Ville", "Genève"

@@ -30,7 +30,7 @@ export async function GET() {
             'URL;TYPE=Instagram:https://www.instagram.com/garage_maisonblanche',
             'ADR;TYPE=WORK,POSTAL,PARCEL:;;Route de Chancy 500;Chancy;GE;1284;Suisse',
             'LABEL;TYPE=WORK,POSTAL,PARCEL:Route de Chancy 500\\n1284 Chancy\\nSuisse',
-            'GEO:46.138;5.968',
+            'GEO:46.156756;5.990266',
             'NOTE:Garage Maison-Blanche SA\\nLun - Jeu: 07h30 - 12h00 / 13h30 - 18h00\\nVendredi: 07h30 - 12h00 / 13h30 - 17h00',
         ];
 
