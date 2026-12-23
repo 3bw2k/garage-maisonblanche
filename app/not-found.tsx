@@ -1,5 +1,5 @@
 
-import ModernButton from "@/app/components/ui/ModernButton";
+import Button from "@/app/components/ui/Button";
 
 export default function NotFound() {
     return (
@@ -13,9 +13,9 @@ export default function NotFound() {
                 La page que vous recherchez semble avoir été déplacée, supprimée ou n'existe pas.
             </p>
 
-            <ModernButton href="/" variant="primary" className="shadow-lg">
+            <Button href="/" showArrow>
                 Retour à l'accueil
-            </ModernButton>
+            </Button>
         </div>
     );
 }

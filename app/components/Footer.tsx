@@ -1,10 +1,28 @@
 import Link from 'next/link';
 import { Mail, Phone, MapPin, Clock, Facebook, Instagram, Fuel } from 'lucide-react';
+import Card from '@/app/components/ui/Card';
+import Container from '@/app/components/ui/Container';
+import { ExternalLinkIcon } from '@/app/components/ui/icons';
+
+const social = 'p-2 bg-white rounded-full text-gray-400 hover:shadow-md transition-all border border-gray-100';
+
+function SocialLinks({ facebook, instagram, suffix = '' }: { facebook: string; instagram: string; suffix?: string }) {
+    return (
+        <div className="flex gap-4 pt-2">
+            <a href={facebook} target="_blank" rel="noopener noreferrer" className={`${social} hover:text-blue-600`} aria-label={`Facebook${suffix}`}>
+                <Facebook size={20} />
+            </a>
+            <a href={instagram} target="_blank" rel="noopener noreferrer" className={`${social} hover:text-pink-600`} aria-label={`Instagram${suffix}`}>
+                <Instagram size={20} />
+            </a>
+        </div>
+    );
+}
 
 export default function Footer() {
     return (
         <footer className="bg-linear-to-b from-gray-50 to-blue-600/30 border-t border-gray-200">
-            <div className="max-w-7xl mx-auto px-6 py-16">
+            <Container className="py-16">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-6">
 
                     {/* 1. Brand & Info */}
@@ -35,14 +53,7 @@ export default function Footer() {
                             </div>
                         </div>
                         {/* Social Links */}
-                        <div className="flex gap-4 pt-2">
-                            <a href="https://www.facebook.com/profile.php?id=100064107662482" target="_blank" rel="noopener noreferrer" className="p-2 bg-white rounded-full text-gray-400 hover:text-blue-600 hover:shadow-md transition-all border border-gray-100" aria-label="Facebook">
-                                <Facebook size={20} />
-                            </a>
-                            <a href="https://www.instagram.com/garage_maisonblanche" target="_blank" rel="noopener noreferrer" className="p-2 bg-white rounded-full text-gray-400 hover:text-pink-600 hover:shadow-md transition-all border border-gray-100" aria-label="Instagram">
-                                <Instagram size={20} />
-                            </a>
-                        </div>
+                        <SocialLinks facebook="https://www.facebook.com/profile.php?id=100064107662482" instagram="https://www.instagram.com/garage_maisonblanche" />
                     </div>
 
                     {/* 2. Contact */}
@@ -78,7 +89,7 @@ export default function Footer() {
                             <Clock size={20} className="text-blue-600" />
                             Horaires Atelier
                         </div>
-                        <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <Card>
                             <div className="space-y-3 text-sm">
                                 <div className="flex justify-between border-b border-gray-100 pb-2">
                                     <span className="text-gray-500">Lundi - Jeudi</span>
@@ -93,7 +104,7 @@ export default function Footer() {
                                     <span className="text-gray-900 font-medium">Fermé</span>
                                 </div>
                             </div>
-                        </div>
+                        </Card>
                     </div>
 
                     {/* 4. Station Services */}
@@ -108,18 +119,11 @@ export default function Footer() {
                         <div className="space-y-3 text-sm">
                             <a href="https://station-maisonblanche.ch" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 font-medium transition-colors">
                                 Visiter le site web
-                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                                <ExternalLinkIcon />
                             </a>
                         </div>
                         {/* Social Links Station */}
-                        <div className="flex gap-4 pt-2">
-                            <a href="https://www.facebook.com/profile.php?id=61580606409294" target="_blank" rel="noopener noreferrer" className="p-2 bg-white rounded-full text-gray-400 hover:text-blue-600 hover:shadow-md transition-all border border-gray-100" aria-label="Facebook Station">
-                                <Facebook size={20} />
-                            </a>
-                            <a href="https://www.instagram.com/station_maisonblanche" target="_blank" rel="noopener noreferrer" className="p-2 bg-white rounded-full text-gray-400 hover:text-pink-600 hover:shadow-md transition-all border border-gray-100" aria-label="Instagram Station">
-                                <Instagram size={20} />
-                            </a>
-                        </div>
+                        <SocialLinks facebook="https://www.facebook.com/profile.php?id=61580606409294" instagram="https://www.instagram.com/station_maisonblanche" suffix=" Station" />
                     </div>
                 </div>
 
@@ -130,7 +134,7 @@ export default function Footer() {
                         <Link href="/mentions-legales" className="hover:text-blue-600 transition-colors">Mentions Légales</Link>
                     </div>
                 </div>
-            </div>
+            </Container>
         </footer>
     );
 }

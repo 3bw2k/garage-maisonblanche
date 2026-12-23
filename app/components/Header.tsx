@@ -5,7 +5,7 @@ import Link from "next/link";
 import { links } from "@/lib/data";
 import Image from "next/image";
 import SantaHat from '@/public/santaHat.png'
-import ModernButton from "@/app/components/ui/ModernButton";
+import Button from "@/app/components/ui/Button";
 import OpenStatus from "@/app/components/ui/OpenStatus";
 import SeasonalBanner from "@/app/components/SeasonalBanner";
 
@@ -60,7 +60,7 @@ export default function Header() {
                                 <Link
                                     key={link.href + idx}
                                     href={link.href}
-                                    className="text-gray-700 hover:text-[#303F9F] font-medium transition-colors duration-200 px-3 py-2 rounded-lg hover:bg-gray-50"
+                                    className="text-gray-700 hover:text-brand font-medium transition-colors duration-200 px-3 py-2 rounded-lg hover:bg-gray-50"
                                 >
                                     {link.label}
                                 </Link>
@@ -73,14 +73,14 @@ export default function Header() {
                                 <OpenStatus />
                             </div>
 
-                            {/* <ModernButton
+                            {/* <Button
                                 href="/contact"
                                 size="sm"
                                 className="text-sm"
                                 showArrow={false}
                             >
                                 Contact
-                            </ModernButton> */}
+                            </Button> */}
 
                             {/* Hamburger Menu Button for mobile */}
                             <div className="flex md:hidden">
@@ -128,7 +128,7 @@ export default function Header() {
                                     <Link
                                         key={link.href + idx}
                                         href={link.href}
-                                        className="block text-gray-700 hover:text-[#303F9F] font-medium transition-colors duration-200 px-3 py-2 rounded-lg hover:bg-gray-50"
+                                        className="block text-gray-700 hover:text-brand font-medium transition-colors duration-200 px-3 py-2 rounded-lg hover:bg-gray-50"
                                         onClick={() => setIsOpen(false)}
                                     >
                                         {link.label}

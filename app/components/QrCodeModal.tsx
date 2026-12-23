@@ -127,7 +127,7 @@ export default function QrCodeModal({ isOpen, onClose }: QrCodeModalProps) {
                         <div className="w-full space-y-2.5">
                             <a
                                 href="/api/vcard"
-                                className="w-full py-3.5 px-4 rounded-full bg-[#303F9F] hover:bg-[#283593] active:scale-[0.98] text-white font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md shadow-blue-900/20 transition-all cursor-pointer"
+                                className="w-full py-3.5 px-4 rounded-full bg-brand hover:bg-brand-dark active:scale-[0.98] text-white font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md shadow-blue-900/20 transition-all cursor-pointer"
                             >
                                 <UserPlus size={16} />
                                 Ajouter aux contacts

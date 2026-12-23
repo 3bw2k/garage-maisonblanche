@@ -1,30 +1,24 @@
-import { ReactNode } from 'react';
-
 interface CardProps {
-  children: ReactNode;
-  className?: string;
-  hover?: boolean;
-  onClick?: () => void;
+    children: React.ReactNode;
+    /** flat : fiche simple. raised : fiche avec ombre. panel : grand encart mis en avant. */
+    variant?: 'flat' | 'raised' | 'panel';
+    /** Avec un lien, toute la carte est cliquable. */
+    href?: string;
+    /** Marges intérieures, disposition… */
+    className?: string;
 }
 
-export default function Card({
-  children,
-  className = '',
-  hover = true,
-  onClick,
-}: CardProps) {
-  const baseClasses = `
-    bg-white rounded-xl border border-border
-    p-6 transition-all duration-300
-    ${hover ? 'hover:shadow-lg hover:-translate-y-1 hover:border-navy-lighter cursor-pointer' : 'shadow-md'}
-  `;
+const variants = {
+    flat: 'rounded-2xl border border-gray-100 shadow-sm',
+    raised: 'rounded-xl shadow-lg',
+    panel: 'rounded-3xl border border-gray-100 shadow-2xl',
+};
 
-  return (
-    <div
-      className={`${baseClasses} ${className}`}
-      onClick={onClick}
-    >
-      {children}
-    </div>
-  );
+export default function Card({ children, variant = 'flat', href, className = 'p-6' }: CardProps) {
+    const classes = `bg-white ${variants[variant]} ${className}`;
+
+    if (href) {
+        return <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>{children}</a>;
+    }
+    return <div className={classes}>{children}</div>;
 }
