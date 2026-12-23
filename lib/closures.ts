@@ -10,7 +10,10 @@ export interface Closure {
     to: string;
 }
 
-export const closures: Closure[] = [];
+export const closures: Closure[] = [
+    { from: '2026-12-25', to: '2026-12-25' },
+    { from: '2026-12-31', to: '2027-01-01' },
+];
 
 /** Date et heure à Genève, quel que soit le fuseau du visiteur. */
 export function genevaNow(now: Date = new Date()) {
@@ -36,8 +39,16 @@ export const weekDay = (date: string) => new Date(`${date}T12:00:00Z`).getUTCDay
 
 export const isClosureDay = (date: string) => closures.some((c) => date >= c.from && date <= c.to);
 
-/** La fermeture en cours ou la prochaine. */
-export const upcomingClosure = (today: string = genevaNow().date) => closures.find((c) => c.to >= today);
+/** La fermeture en cours ou la prochaine, avec celles qui la suivent à une semaine près (fêtes). */
+export function upcomingClosures(today: string = genevaNow().date): Closure[] {
+    const group: Closure[] = [];
+    for (const closure of closures.filter((c) => c.to >= today)) {
+        const last = group[group.length - 1];
+        if (last && closure.from > addDays(last.to, 7)) break;
+        group.push(closure);
+    }
+    return group;
+}
 
 /** Premier jour ouvrable après la fermeture. */
 export function reopeningDate({ to }: Closure): string {
@@ -50,7 +61,7 @@ const format = (date: string, options: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat('fr-CH', { timeZone: 'UTC', ...options }).format(new Date(`${date}T12:00:00Z`));
 
 /** « 24 déc. » */
-export const shortDate = (date: string) => format(date, { day: 'numeric', month: 'short' });
+export const shortDate = (date: string) => format(date, { day: 'numeric', month: 'short' }).replace(/^1 /, '1er ');
 
 /** « lundi 4 janvier » */
 export const longDate = (date: string) => format(date, { weekday: 'long', day: 'numeric', month: 'long' });
