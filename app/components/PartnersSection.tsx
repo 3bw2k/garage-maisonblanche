@@ -57,7 +57,7 @@ export default function LogoBandSection() {
     ];
 
     return (
-        <section className="relative overflow-hidden">
+        <section id="partenaires" className="relative overflow-hidden scroll-mt-40">
 
             <div className="max-w-7xl mx-auto px-6 relative z-10">
                 {/* Header avec badge cohérent */}

@@ -93,10 +93,10 @@ export default function CarXpertSection() {
 
                         <div className="mt-8 pt-6 border-t border-gray-100">
                             <div className="flex flex-col sm:flex-row gap-4">
-                                <a href="#" className="flex-1 bg-[#303F9F] text-white px-6 py-3 rounded-xl font-medium hover:bg-blue-700 transition-colors text-center">
+                                <a href="https://www.carxpert.ch/fr/faq" target="_blank" rel="noopener noreferrer" className="flex-1 bg-[#303F9F] text-white px-6 py-3 rounded-xl font-medium hover:bg-blue-700 transition-colors text-center">
                                     FAQ carXpert
                                 </a>
-                                <a href="#" className="flex-1 border-2 border-[#303F9F] text-[#303F9F] px-6 py-3 rounded-xl font-medium hover:bg-[#303F9F] hover:text-white transition-all text-center">
+                                <a href="#partenaires" className="flex-1 border-2 border-[#303F9F] text-[#303F9F] px-6 py-3 rounded-xl font-medium hover:bg-[#303F9F] hover:text-white transition-all text-center">
                                     Nos partenaires
                                 </a>
                             </div>

@@ -41,7 +41,7 @@ export default function CarForSaleSection() {
                                 Voir tous nos véhicules
                             </ModernButton>
                             <p className="text-sm text-gray-500 mt-4">
-                                Plus de {carsData.length} véhicules disponibles
+                                {carsData.length} véhicule{carsData.length > 1 ? 's' : ''} disponible{carsData.length > 1 ? 's' : ''}
                             </p>
                         </div>
                     </>
