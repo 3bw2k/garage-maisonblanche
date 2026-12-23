@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import ModernButton from '@/app/components/ui/ModernButton';
-import Badge from '@/app/components/ui/Badge';
 import { Zap, Disc, CircleDot, Layers, Car, Wind, ClipboardCheck, Droplets, Fan, Laptop, Battery, Activity, Repeat, Settings, Warehouse, Scan } from 'lucide-react';
 import { motion } from "framer-motion";
 
@@ -41,16 +40,7 @@ export default function ServicesContent() {
         <div className="min-h-screen bg-gray-50">
             {/* Hero Section avec design moderne */}
             <div className="relative py-12 pt-32 bg-gray-50 overflow-hidden">
-                {/* Éléments décoratifs */}
-                <div className="absolute inset-0 opacity-20">
-                    <div className="absolute top-20 right-20 w-64 h-64 bg-[#303F9F] rounded-full blur-3xl"></div>
-                    <div className="absolute bottom-20 left-20 w-48 h-48 bg-blue-400 rounded-full blur-2xl"></div>
-                </div>
-
                 <div className="max-w-6xl mx-auto px-6 text-center relative z-10">
-                    <Badge className="mb-6">
-                        Nos Services
-                    </Badge>
                     <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
                         Excellence en mécanique automobile
                     </h1>
@@ -80,9 +70,6 @@ export default function ServicesContent() {
             <div className="py-16 bg-gray-50 relative overflow-hidden">
                 <div className="max-w-7xl mx-auto px-6 relative z-10">
                     <div className="text-center mb-16">
-                        <Badge className="mb-6">
-                            Autres Prestations
-                        </Badge>
                         <h2 className="text-4xl font-bold text-gray-900 mb-4">Nos autres services</h2>
                         <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
                             Une expertise complète pour répondre à chaque besoin spécifique de votre véhicule, avec la même exigence de qualité.
@@ -115,9 +102,6 @@ export default function ServicesContent() {
                 <div className="max-w-6xl mx-auto px-6">
                     {/* Header moderne avec design asymétrique */}
                     <div className="text-center mb-16">
-                        <Badge className="mb-6">
-                            Notre Équipe
-                        </Badge>
                         <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
                             Des experts passionnés
                         </h2>
@@ -270,19 +254,10 @@ export default function ServicesContent() {
             </div>
 
             {/* Véhicules de prêt Section - Design cohérent */}
-            <div className="py-12 bg-linear-to-br from-gray-50 via-white to-blue-50 relative overflow-hidden">
-                {/* Éléments décoratifs de fond */}
-                <div className="absolute inset-0 opacity-5">
-                    <div className="absolute top-20 left-20 w-64 h-64 bg-[#303F9F] rounded-full blur-3xl"></div>
-                    <div className="absolute bottom-20 right-20 w-48 h-48 bg-blue-400 rounded-full blur-2xl"></div>
-                </div>
-
+            <div className="py-12 bg-gray-50 relative overflow-hidden">
                 <div className="max-w-6xl mx-auto px-6 relative z-10">
-                    {/* Header avec badge cohérent */}
+                    {/* Titre */}
                     <div className="text-center mb-20">
-                        <Badge className="mb-6">
-                            Véhicules de Prêt
-                        </Badge>
                         <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
                             Restez mobile pendant vos réparations
                         </h2>
